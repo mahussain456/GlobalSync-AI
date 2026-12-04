@@ -15,17 +15,17 @@ import { getMeetingCorridor, MEETING_CORRIDORS } from "@/data/meetingCorridors";
 const CORRIDOR_LINKS = {
   "us-india": [
     { to: "/guides/best-time-meeting-est-ist", label: "EST to IST meeting time guide" },
-    { to: "/us-india-meeting-time", label: "US–India meeting time, live" },
+    { to: "/global-meeting-planner-for-remote-teams", label: "Global meeting planner for remote teams" },
     { to: "/freelance-rate/usd-to-inr", label: "USD to INR freelance rate" },
   ],
   "uk-india": [
     { to: "/guides/best-meeting-time-uk-india", label: "UK to India meeting time guide" },
-    { to: "/us-india-meeting-time", label: "US–India meeting time, live" },
+    { to: "/meeting-overlap/us-india", label: "US to India meeting overlap" },
     { to: "/freelance-rate/gbp-to-inr", label: "GBP to INR freelance rate" },
   ],
   "us-pakistan": [
     { to: "/guides/invoice-us-client-from-pakistan", label: "How to invoice a US client from Pakistan" },
-    { to: "/us-india-meeting-time", label: "US–India meeting time, live" },
+    { to: "/meeting-overlap/us-india", label: "US to India meeting overlap" },
     { to: "/freelance-rate/usd-to-pkr", label: "USD to PKR freelance rate" },
   ],
   "us-philippines": [
@@ -73,11 +73,12 @@ function FAQItem({ question, answer }) {
           ? <ChevronUp className="w-4 h-4 flex-shrink-0 mt-0.5 text-pine" />
           : <ChevronDown className="w-4 h-4 flex-shrink-0 mt-0.5 text-quiet" />}
       </button>
-      {open && (
-        <div className="pb-4 text-quiet text-sm leading-relaxed">
-          {answer}
-        </div>
-      )}
+      {/* Always in the HTML (hidden until opened) so the prerendered page and the
+          FAQPage schema carry the same answers. Rendering it only when open left
+          the static HTML with questions and no answers. */}
+      <div className="pb-4 text-quiet text-sm leading-relaxed" hidden={!open}>
+        {answer}
+      </div>
     </div>
   );
 }
@@ -241,7 +242,9 @@ export default function MeetingOverlapPage() {
                           ? "✅ Shared Business Hours"
                           : isBizA
                           ? `Workday in ${regionA} (${hourB < 9 ? "Off-hours / Sleep in " + regionB : "Evening in " + regionB})`
-                          : `Workday in ${regionB}`}
+                          : isBizB
+                          ? `Workday in ${regionB} (${hourA < 9 ? "Early morning in " + regionA : "Evening in " + regionA})`
+                          : `Outside working hours in both`}
                       </td>
                     </tr>
                   );

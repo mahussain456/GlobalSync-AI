@@ -6,6 +6,9 @@
 export const COMPARISONS = [
   {
     slug: 'world-time-buddy-alternative',
+    // Merged into the guide on the same topic (301 in vercel.json) so the two
+    // pages stop competing for the same searches.
+    mergedInto: '/guides/worldtimebuddy-alternative-remote-teams',
     h1: 'GlobalSync AI vs World Time Buddy: 2026 Comparison for Remote Teams',
     competitorName: 'World Time Buddy',
     metaTitle: 'World Time Buddy Alternative — GlobalSync AI vs World Time Buddy',
@@ -35,6 +38,9 @@ export const COMPARISONS = [
   },
   {
     slug: 'timeanddate-alternative',
+    // Merged into the guide on the same topic (301 in vercel.json) so the two
+    // pages stop competing for the same searches.
+    mergedInto: '/guides/timeanddate-alternatives-2026',
     h1: 'GlobalSync AI vs Timeanddate.com: Comparison for Remote Workers',
     competitorName: 'Timeanddate',
     metaTitle: 'Timeanddate.com Alternative — GlobalSync AI vs Timeanddate',
@@ -85,6 +91,9 @@ export const COMPARISONS = [
   },
   {
     slug: 'best-time-zone-converter-remote-teams',
+    // Merged into the guide on the same topic (301 in vercel.json) so the two
+    // pages stop competing for the same searches.
+    mergedInto: '/guides/best-timezone-tools-remote-teams-2026',
     h1: 'Best Time Zone Converters for Remote Teams in 2026',
     competitorName: 'Industry Roundup',
     metaTitle: 'Best Time Zone Converters for Remote Teams (2026 Review)',

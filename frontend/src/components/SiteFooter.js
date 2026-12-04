@@ -51,7 +51,7 @@ export default function SiteFooter() {
             <li><Link to="/guides" className="text-sm hover:text-gem-gold transition-colors">Guides</Link></li>
             <li><Link to="/freelancer-rate-converter" className="text-sm hover:text-gem-gold transition-colors">Freelancer Rates</Link></li>
             <li><Link to="/global-meeting-planner-for-remote-teams" className="text-sm hover:text-gem-gold transition-colors">Global Meeting Planner</Link></li>
-            <li><Link to="/us-india-meeting-time" className="text-sm hover:text-gem-gold transition-colors">US–India Meeting Time</Link></li>
+            <li><Link to="/meeting-overlap/us-india" className="text-sm hover:text-gem-gold transition-colors">US–India Meeting Time</Link></li>
             <li><Link to="/data-sources" className="text-sm hover:text-gem-gold transition-colors">Data Sources</Link></li>
             <li><Link to="/methodology" className="text-sm hover:text-gem-gold transition-colors">Methodology</Link></li>
           </ul>
