@@ -175,7 +175,9 @@ function GuideBody({ source }) {
         <header className="mb-8">
           <div className="flex flex-wrap items-center gap-3 mb-5">
             <span className={`text-xs font-semibold px-2.5 py-1 rounded-full border ${style.badge}`}>{guide.category}</span>
-            <span className="text-xs text-quiet flex items-center gap-1"><Calendar className="w-3 h-3" /> Updated {guide.publishDate}</span>
+            <span className="text-xs text-quiet flex items-center gap-1"><Calendar className="w-3 h-3" /> Updated {guide.dateModified
+              ? <time dateTime={guide.dateModified}>{new Date(`${guide.dateModified}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time>
+              : guide.publishDate}</span>
             <span className="text-xs text-quiet flex items-center gap-1"><Clock className="w-3 h-3" /> {guide.readTime}</span>
           </div>
 

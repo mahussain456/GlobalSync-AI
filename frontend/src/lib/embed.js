@@ -39,5 +39,9 @@ export function embedUrl({ cities, theme, hour12 }) {
 export function embedSnippet(opts, size) {
   const width = SIZES[size].width;
   const style = `border:0;width:${width === "100%" ? "100%" : width + "px"};max-width:100%;height:${embedHeight(opts.cities.length)}px`;
-  return `<iframe src="${embedUrl(opts)}" title="World clock by GlobalSync AI" loading="lazy" style="${style}"></iframe>`;
+  // The "Powered by" link inside the iframe counts for the widget page, not for the
+  // host site, so search engines never credit it. This visible link sits in the
+  // host page itself, which is what makes the embed an actual backlink.
+  const credit = `<p style="margin:4px 0 0;font:12px/1.4 sans-serif">World clock by <a href="${SITE}/time-zone-converter">GlobalSync AI time zone converter</a></p>`;
+  return `<iframe src="${embedUrl(opts)}" title="World clock by GlobalSync AI" loading="lazy" style="${style}"></iframe>\n${credit}`;
 }

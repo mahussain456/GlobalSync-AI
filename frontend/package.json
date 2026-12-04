@@ -403,7 +403,6 @@
       "/authors/ahmed-hussain",
       "/press",
       "/global-meeting-planner-for-remote-teams",
-      "/us-india-meeting-time",
       "/world-clock-widget",
       "/embed/world-clock",
       "/embed",
@@ -473,10 +472,7 @@
       "/meeting-overlap/uk-india",
       "/meeting-overlap/europe-asia",
       "/meeting-overlap/us-pakistan",
-      "/compare/world-time-buddy-alternative",
-      "/compare/timeanddate-alternative",
-      "/compare/every-time-zone-alternative",
-      "/compare/best-time-zone-converter-remote-teams"
+      "/compare/every-time-zone-alternative"
     ]
   },
   "browserslist": {

@@ -24,7 +24,7 @@ const POPULAR = [
   { to: "/time/london-to-tokyo", label: "London to Tokyo", desc: "GMT to JST" },
   { to: "/time/san-francisco-to-new-york", label: "San Francisco to New York", desc: "PST to EST" },
   { to: "/time/dubai-to-mumbai", label: "Dubai to Mumbai", desc: "GST to IST" },
-  { to: "/us-india-meeting-time", label: "US and India meeting times", desc: "Overlap guide" },
+  { to: "/meeting-overlap/us-india", label: "US and India meeting times", desc: "Overlap guide" },
   { to: "/global-meeting-planner-for-remote-teams", label: "Meeting planner for remote teams", desc: "Fair scheduling" },
 ];
 

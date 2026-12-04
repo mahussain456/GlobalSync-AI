@@ -93,11 +93,12 @@ function FAQItem({ question, answer }) {
           ? <ChevronUp className="w-4 h-4 flex-shrink-0 mt-0.5 text-pine" />
           : <ChevronDown className="w-4 h-4 flex-shrink-0 mt-0.5 text-quiet" />}
       </button>
-      {open && (
-        <div className="pb-4 text-quiet text-sm leading-relaxed">
-          {answer}
-        </div>
-      )}
+      {/* Always in the HTML (hidden until opened) so the prerendered page and the
+          FAQPage schema carry the same answers. Rendering it only when open left
+          the static HTML with questions and no answers. */}
+      <div className="pb-4 text-quiet text-sm leading-relaxed" hidden={!open}>
+        {answer}
+      </div>
     </div>
   );
 }
@@ -403,8 +404,8 @@ export default function ZonePairPage() {
               {fromMeta.observesDST && toMeta.observesDST
                 ? `Both zones observe DST, but their transition dates may not align. Between ${fromMeta.dstStartDate ?? "the US spring transition"} and ${toMeta.dstStartDate ?? "the EU spring transition"} (or vice versa in autumn), the gap between ${from} and ${to} will be 1 hour different from the standard offset shown above.`
                 : fromMeta.observesDST
-                  ? `${from} observes DST; ${to} does not. During ${from}'s DST period (${fromMeta.dstStartDate} – ${fromMeta.dstEndDate}), the gap between the two zones narrows by 1 hour.`
-                  : `${to} observes DST; ${from} does not. During ${to}'s DST period (${toMeta.dstStartDate} – ${toMeta.dstEndDate}), the gap between the two zones shifts by 1 hour.`}
+                  ? `${from} observes DST; ${to} does not. During ${from}'s DST period (${fromMeta.dstStartDate} – ${fromMeta.dstEndDate}), the gap between the two zones ${fromMeta.stdOffsetHours < toMeta.stdOffsetHours ? "narrows" : "widens"} by 1 hour.`
+                  : `${to} observes DST; ${from} does not. During ${to}'s DST period (${toMeta.dstStartDate} – ${toMeta.dstEndDate}), the gap between the two zones ${toMeta.stdOffsetHours < fromMeta.stdOffsetHours ? "narrows" : "widens"} by 1 hour.`}
             </div>
           )}
         </section>

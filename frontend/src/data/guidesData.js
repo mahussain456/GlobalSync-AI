@@ -46,6 +46,9 @@ export const GUIDES = [
     category: "Scheduling",
     categoryColor: "blue",
     publishDate: "October 2026",
+    // Real dates from the git history of this guide's text (first added, last edited).
+    datePublished: "2026-10-22",
+    dateModified: "2026-10-22",
     ...AUTHOR,
     ctaUrl: "/meeting-overlap/us-philippines",
     ctaText: "See the full US to Philippines overlap table",
@@ -126,6 +129,9 @@ export const GUIDES = [
     category: "Scheduling",
     categoryColor: "blue",
     publishDate: "October 2026",
+    // Real dates from the git history of this guide's text (first added, last edited).
+    datePublished: "2026-10-15",
+    dateModified: "2026-10-20",
     ...AUTHOR,
     ctaUrl: "/meeting-overlap/uk-india",
     ctaText: "See the full UK to India overlap table",
@@ -197,6 +203,9 @@ export const GUIDES = [
     category: "Scheduling",
     categoryColor: "blue",
     publishDate: "October 2026",
+    // Real dates from the git history of this guide's text (first added, last edited).
+    datePublished: "2026-10-15",
+    dateModified: "2026-10-20",
     ...AUTHOR,
     ctaUrl: "/meeting-overlap/us-india",
     ctaText: "See the full US to India overlap table",
@@ -244,7 +253,7 @@ export const GUIDES = [
 
       { type: "h2", text: "Copy this invite" },
       { type: "pre", text: "Weekly sync · {day}\nNew York ({abbr:America/New_York}): 8:00 AM · India (IST): {t:America/New_York@08:00>Asia/Kolkata}\nDuration: 30 min" },
-      { type: "p", text: "The [Meeting Planner](/meeting-planner) writes this for any cities and downloads a calendar file, so the event shows the right time in everyone's calendar. For a quick check without planning, the [US to India meeting time page](/us-india-meeting-time) and the [Time Zone Converter](/time-zone-converter) do it in one step." },
+      { type: "p", text: "The [Meeting Planner](/meeting-planner) writes this for any cities and downloads a calendar file, so the event shows the right time in everyone's calendar. For a quick check without planning, the [US to India meeting overlap page](/meeting-overlap/us-india) and the [Time Zone Converter](/time-zone-converter) do it in one step." },
     ],
     faqs: [
       { q: "What is the best time for a meeting between EST and IST?", a: "8:00 AM New York time is usually best: early for the US side and the end of the working day in India ({t:America/New_York@08:00>Asia/Kolkata} IST this week). There's no time when both sides are inside a 9-to-5 day, so someone always stretches. The [Meeting Planner](/meeting-planner) shows the options for your exact cities." },
@@ -267,6 +276,9 @@ export const GUIDES = [
     category: "Invoicing",
     categoryColor: "emerald",
     publishDate: "October 2026",
+    // Real dates from the git history of this guide's text (first added, last edited).
+    datePublished: "2026-10-15",
+    dateModified: "2026-10-15",
     ...AUTHOR,
     ctaUrl: "/invoice",
     ctaText: "Create a USD invoice with a PKR reference line",
@@ -332,6 +344,9 @@ export const GUIDES = [
     category: "Freelance Rates",
     categoryColor: "orange",
     publishDate: "October 2026",
+    // Real dates from the git history of this guide's text (first added, last edited).
+    datePublished: "2026-10-15",
+    dateModified: "2026-10-15",
     ...AUTHOR,
     ctaUrl: "/freelance-rate/usd-to-inr",
     ctaText: "Open the USD to INR rate calculator",
@@ -399,6 +414,9 @@ export const GUIDES = [
     category: "Scheduling",
     categoryColor: "blue",
     publishDate: "October 2026",
+    // Real dates from the git history of this guide's text (first added, last edited).
+    datePublished: "2026-10-15",
+    dateModified: "2026-10-15",
     ...AUTHOR,
     ctaUrl: "/meeting-planner",
     ctaText: "Find your team's overlap in the Meeting Planner",
@@ -475,6 +493,9 @@ export const GUIDES = [
     category: "Comparisons",
     categoryColor: "violet",
     publishDate: "October 2026",
+    // Real dates from the git history of this guide's text (first added, last edited).
+    datePublished: "2026-10-15",
+    dateModified: "2026-10-15",
     ...AUTHOR,
     disclosure: DISCLOSURE,
     ctaUrl: "/meeting-planner",
@@ -558,6 +579,9 @@ export const GUIDES = [
     category: "Invoicing",
     categoryColor: "emerald",
     publishDate: "October 2026",
+    // Real dates from the git history of this guide's text (first added, last edited).
+    datePublished: "2026-10-15",
+    dateModified: "2026-10-15",
     ...AUTHOR,
     ctaUrl: "/invoice",
     ctaText: "Create a multi-currency invoice",
@@ -647,6 +671,9 @@ export const GUIDES = [
     category: "Comparisons",
     categoryColor: "violet",
     publishDate: "October 2026",
+    // Real dates from the git history of this guide's text (first added, last edited).
+    datePublished: "2026-10-15",
+    dateModified: "2026-10-15",
     ...AUTHOR,
     disclosure: DISCLOSURE,
     ctaUrl: "/meeting-planner",
@@ -743,6 +770,9 @@ export const GUIDES = [
     category: "Freelance Rates",
     categoryColor: "orange",
     publishDate: "October 2026",
+    // Real dates from the git history of this guide's text (first added, last edited).
+    datePublished: "2026-10-15",
+    dateModified: "2026-10-15",
     ...AUTHOR,
     ctaUrl: "/freelancer-rate-converter",
     ctaText: "Convert your rate with the Freelance Rate Calculator",
@@ -847,6 +877,9 @@ export const GUIDES = [
     category: "Comparisons",
     categoryColor: "violet",
     publishDate: "October 2026",
+    // Real dates from the git history of this guide's text (first added, last edited).
+    datePublished: "2026-10-15",
+    dateModified: "2026-10-15",
     ...AUTHOR,
     disclosure: DISCLOSURE,
     ctaUrl: "/meeting-planner",
@@ -939,7 +972,6 @@ export const CATEGORY_STYLES = {
 // Landing pages each guide links to under "Related pages", so every guide passes
 // crawl paths to its cluster. Only indexable routes (all are in the sitemap).
 const P = {
-  usIndia: { to: "/us-india-meeting-time", label: "US–India meeting time, live" },
   overlapUsIndia: { to: "/meeting-overlap/us-india", label: "US to India meeting overlap" },
   overlapUkIndia: { to: "/meeting-overlap/uk-india", label: "UK to India meeting overlap" },
   overlapUsPakistan: { to: "/meeting-overlap/us-pakistan", label: "US to Pakistan meeting overlap" },
@@ -956,23 +988,23 @@ const P = {
   fxUsdPkr: { to: "/currency/usd-to-pkr", label: "USD to PKR exchange rate" },
   fxGbpInr: { to: "/currency/gbp-to-inr", label: "GBP to INR exchange rate" },
   timeNyLondon: { to: "/time/new-york-to-london", label: "New York to London time" },
-  cmpWtb: { to: "/compare/world-time-buddy-alternative", label: "GlobalSync vs World Time Buddy" },
-  cmpTad: { to: "/compare/timeanddate-alternative", label: "GlobalSync vs timeanddate" },
   cmpEtz: { to: "/compare/every-time-zone-alternative", label: "GlobalSync vs Every Time Zone" },
-  cmpBest: { to: "/compare/best-time-zone-converter-remote-teams", label: "Best time zone converter for remote teams" },
+  guideWtb: { to: "/guides/worldtimebuddy-alternative-remote-teams", label: "World Time Buddy alternatives for remote teams" },
+  guideTad: { to: "/guides/timeanddate-alternatives-2026", label: "timeanddate alternatives" },
+  guideBest: { to: "/guides/best-timezone-tools-remote-teams-2026", label: "Best time zone tools for remote teams" },
   embed: { to: "/embed", label: "Embed a free world clock" },
 };
 export const GUIDE_RELATED_PAGES = {
-  "best-meeting-time-uk-india": [P.overlapUkIndia, P.usIndia, P.overlapUsIndia, P.fxGbpInr],
-  "best-time-meeting-est-ist": [P.overlapUsIndia, P.usIndia, P.overlapUkIndia, P.overlapUsPakistan],
+  "best-meeting-time-uk-india": [P.overlapUkIndia, P.overlapUsIndia, P.fxGbpInr, P.overlapHub],
+  "best-time-meeting-est-ist": [P.overlapUsIndia, P.overlapUkIndia, P.overlapUsPakistan, P.remotePlanner],
   "invoice-us-client-from-pakistan": [P.rateUsdPkr, P.fxUsdPkr, P.overlapUsPakistan, P.rateHub],
   "usd-to-inr-freelance-rate-conversion": [P.rateUsdInr, P.fxUsdInr, P.overlapUsIndia, P.rateGbpInr],
   "schedule-meetings-across-time-zones": [P.remotePlanner, P.overlapHub, P.overlapUsEurope, P.overlapEuropeAsia],
-  "worldtimebuddy-alternative-remote-teams": [P.cmpWtb, P.cmpBest, P.remotePlanner, P.embed],
+  "worldtimebuddy-alternative-remote-teams": [P.guideBest, P.cmpEtz, P.remotePlanner, P.embed],
   "invoicing-international-clients-currency-guide": [P.rateHub, P.fxUsdInr, P.rateUsdPhp, P.fxUsdPkr],
-  "best-timezone-tools-remote-teams-2026": [P.cmpBest, P.cmpWtb, P.cmpEtz, P.embed],
+  "best-timezone-tools-remote-teams-2026": [P.guideWtb, P.guideTad, P.cmpEtz, P.embed],
   "freelancer-rates-international-clients-currency": [P.rateHub, P.rateUsdInr, P.rateUsdPkr, P.rateUsdPhp],
-  "timeanddate-alternatives-2026": [P.cmpTad, P.cmpEtz, P.timeNyLondon, P.remotePlanner],
+  "timeanddate-alternatives-2026": [P.guideBest, P.cmpEtz, P.timeNyLondon, P.remotePlanner],
 };
 
 export const getGuide = (slug) => (slug ? GUIDES.find((g) => g.slug === slug) : undefined);

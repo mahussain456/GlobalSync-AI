@@ -13,16 +13,16 @@ import CountUp from "@/components/CountUp";
 const TOOLS = [
   { key: "time", tab: "Time zones", word: "Time", Card: HomeQuickConverter, href: "/time-zone-converter", cta: "Open the time zone converter",
     line: "Type a time in one city and see it everywhere else, on a dial that shows who is in daylight and who is at work.",
-    facts: [["85+", "cities"], ["60+", "time zones"], ["5", "cities side by side"], ["0", "signups"]] },
+    facts: [["85+", "cities"], ["60+", "time zones"], ["5", "cities side by side"], ["Free", "no signup needed"]] },
   { key: "fx", tab: "Currency", word: "Money", Card: StageCurrency, href: "/currency-converter", cta: "Open the currency converter",
     line: "Live mid-market rates, refreshed every minute and checked against a daily reference before they reach you.",
     facts: [["160+", "currencies"], ["60s", "between refreshes"], ["3%", "limit on any odd quote"], ["0", "fees or markups"]] },
   { key: "rate", tab: "Freelance rate", word: "Rates", Card: StageRate, href: "/freelancer-rate-converter", cta: "Open the rate calculator",
     line: "Turn an hourly rate into your client's currency, per month and per year, at today's rate.",
-    facts: [["11", "currencies"], ["3", "billing types"], ["12", "rate corridor guides"], ["0", "signups"]] },
+    facts: [["11", "currencies"], ["3", "billing types"], ["12", "rate corridor guides"], ["Free", "no signup needed"]] },
   { key: "inv", tab: "Invoice", word: "Invoice", Card: StageInvoice, href: "/invoice", cta: "Open the invoice builder",
     line: "A clean PDF invoice in your currency, with a reference line in your client's currency so nobody has to ask.",
-    facts: [["160+", "currencies on an invoice"], ["1", "PDF, ready to send"], ["3", "free a month"], ["0", "account needed"]] },
+    facts: [["160+", "currencies on an invoice"], ["1", "PDF, ready to send"], ["3", "free a month"], ["Free", "no account needed"]] },
 ];
 const AUTOPLAY_MS = 7000;
 
