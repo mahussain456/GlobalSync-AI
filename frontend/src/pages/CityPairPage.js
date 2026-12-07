@@ -137,11 +137,46 @@ function CustomTimeConverter({ cityA, cityB }) {
   );
 }
 
+// ─── Season note for the table ─────────────────────────────────────────────────
+// The table uses today's offsets, and the prerendered HTML freezes them at build
+// time. Saying which offsets (and so which season) it shows, and what the gap is
+// the rest of the year, keeps the page right in both halves of the year.
+function offsetAt(tz, date) {
+  const parts = new Intl.DateTimeFormat("en-US", { timeZone: tz, timeZoneName: "longOffset" }).formatToParts(date);
+  const name = (parts.find(p => p.type === "timeZoneName") || {}).value || "GMT";
+  const m = name.match(/GMT([+-])(\d{2}):?(\d{2})?/);
+  return m ? (m[1] === "-" ? -1 : 1) * (parseInt(m[2], 10) * 60 + parseInt(m[3] || "0", 10)) : 0;
+}
+const fmtUtc = (min) => `UTC${min < 0 ? "−" : "+"}${Math.floor(Math.abs(min) / 60)}${Math.abs(min) % 60 ? ":" + String(Math.abs(min) % 60).padStart(2, "0") : ""}`;
+const fmtGap = (min) => {
+  const h = Math.floor(Math.abs(min) / 60), m = Math.abs(min) % 60;
+  return `${h} hour${h === 1 ? "" : "s"}${m ? ` ${m} minutes` : ""}`;
+};
+function gapSentence(a, b, diff) {
+  if (diff === 0) return `${b} and ${a} show the same time`;
+  return `${diff > 0 ? b : a} is ${fmtGap(diff)} ahead of ${diff > 0 ? a : b}`;
+}
+function seasonNote(cityA, cityB, now = new Date()) {
+  const y = now.getUTCFullYear();
+  const jan = new Date(Date.UTC(y, 0, 15)), jul = new Date(Date.UTC(y, 6, 15));
+  const gap = (d) => offsetAt(cityB.timezone, d) - offsetAt(cityA.timezone, d);
+  const nowA = offsetAt(cityA.timezone, now), nowB = offsetAt(cityB.timezone, now);
+  const nowGap = nowB - nowA;
+  const dateStr = now.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  let text = `Times below are for ${dateStr}, with ${cityA.name} on ${fmtUtc(nowA)} and ${cityB.name} on ${fmtUtc(nowB)}, so ${gapSentence(cityA.name, cityB.name, nowGap)}.`;
+  const other = [gap(jan), gap(jul)].find(g => g !== nowGap);
+  if (other !== undefined) {
+    text += ` When the clocks change for daylight saving time, ${gapSentence(cityA.name, cityB.name, other)}, so every time in the table moves by ${fmtGap(Math.abs(other - nowGap))}.`;
+  }
+  return text;
+}
+
 // ─── 24-Hour Conversion Table ──────────────────────────────────────────────────
 function FullDayConversionTable({ cityA, cityB }) {
   const hours = Array.from({ length: 24 }, (_, i) => i);
   const fromOffset = getTimezoneOffsetMinutes(cityA.timezone);
   const toOffset = getTimezoneOffsetMinutes(cityB.timezone);
+  const note = seasonNote(cityA, cityB);
 
   return (
     <section className="mb-8 bg-surface  rounded-xl border border-line text-ink p-6" data-testid="24-hour-table">
@@ -149,6 +184,7 @@ function FullDayConversionTable({ cityA, cityB }) {
         <Clock className="w-5 h-5 text-pine" />
         24-Hour Conversion Table: {cityA.name} to {cityB.name}
       </h2>
+      <p className="text-sm text-quiet leading-relaxed mb-4" data-testid="table-season-note" suppressHydrationWarning>{note}</p>
       <div className="overflow-x-auto">
         <table className="w-full text-sm text-left text-quiet">
           <thead className="text-xs text-zinc-400 uppercase bg-surface border-b border-line">
