@@ -38,7 +38,13 @@ export default function ComparisonPage() {
   if (!comparison) return <Navigate to="/time-zone-converter" replace />;
   if (comparison.mergedInto) return <Navigate to={comparison.mergedInto} replace />;
 
-  const { h1, competitorName, metaTitle, metaDescription, competitorStrengths, globalSyncStrengths, verdict, faqs } = comparison;
+  const { h1, competitorName, metaTitle, metaDescription, competitorStrengths, globalSyncStrengths, verdict, faqs, intro, table, whoFor, compLabel } = comparison;
+  const compHeader = compLabel || competitorName;
+  const cell = (v) => v === true
+    ? <Check className="w-4 h-4 text-pine mx-auto" aria-label="Yes" />
+    : v === false
+      ? <X className="w-4 h-4 text-quiet mx-auto" aria-label="No" />
+      : <span className="text-xs text-quiet">{v}</span>;
 
   const siblingComparisons = COMPARISONS.filter(c => c.slug !== slug);
 
@@ -86,9 +92,17 @@ export default function ComparisonPage() {
           {h1}
         </h1>
 
-        <p className="text-quiet text-lg mb-8 leading-relaxed">
-          An honest, transparent comparison of features, workflow design, and strengths to help remote teams choose the right time zone and currency tools.
-        </p>
+        {intro?.length ? (
+          <div className="space-y-4 mb-8">
+            {intro.map((para, i) => (
+              <p key={i} className={`text-quiet leading-relaxed ${i === 0 ? "text-lg" : ""}`}>{para}</p>
+            ))}
+          </div>
+        ) : (
+          <p className="text-quiet text-lg mb-8 leading-relaxed">
+            An honest, transparent comparison of features, workflow design, and strengths to help remote teams choose the right time zone and currency tools.
+          </p>
+        )}
 
         <AdBanner slot="top" className="mb-8" />
 
@@ -124,6 +138,45 @@ export default function ComparisonPage() {
             </ul>
           </div>
         </div>
+
+        {table?.length > 0 && (
+          <section className="mb-10 bg-surface border border-line rounded-2xl p-6 overflow-x-auto">
+            <h2 className="font-heading text-xl font-bold text-ink mb-4">
+              Feature Comparison: GlobalSync AI vs {compHeader}
+            </h2>
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-line text-left">
+                  <th className="py-2 pr-4 font-semibold text-ink">Feature</th>
+                  <th className="py-2 px-4 font-semibold text-ink text-center">GlobalSync AI</th>
+                  <th className="py-2 pl-4 font-semibold text-ink text-center">{compHeader}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {table.map((row, i) => (
+                  <tr key={i} className="border-b border-line last:border-0">
+                    <td className="py-2.5 pr-4 text-quiet">{row.feature}</td>
+                    <td className="py-2.5 px-4 text-center">{cell(row.gs)}</td>
+                    <td className="py-2.5 pl-4 text-center">{cell(row.comp)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </section>
+        )}
+
+        {whoFor && (
+          <section className="mb-10 grid md:grid-cols-2 gap-6">
+            <div className="bg-surface border border-line rounded-2xl p-6">
+              <h2 className="font-heading text-lg font-bold text-ink mb-2">Choose {compHeader} if</h2>
+              <p className="text-quiet text-sm leading-relaxed">{whoFor.comp}</p>
+            </div>
+            <div className="bg-gem-gold/10 border border-line rounded-2xl p-6">
+              <h2 className="font-heading text-lg font-bold text-ink mb-2">Choose GlobalSync AI if</h2>
+              <p className="text-ink text-sm leading-relaxed">{whoFor.gs}</p>
+            </div>
+          </section>
+        )}
 
         {/* Fair Verdict Section */}
         <section className="bg-surface border border-line rounded-2xl p-6 mb-10">
