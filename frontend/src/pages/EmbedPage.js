@@ -9,7 +9,7 @@ import { fireAnalyticsEvent } from "@/lib/analytics";
 import { DEFAULT_CITIES, EMBED_CITIES, EMBED_PATH, MAX_EMBED_CITIES, SIZES, embedHeight, embedSnippet } from "@/lib/embed";
 
 const FAQS = [
-  { q: "Is the world clock widget free?", a: "Yes. It's free for any website, personal or commercial, with no signup and no API key. The only condition is that you keep the small \"Powered by GlobalSync AI\" link visible." },
+  { q: "Is the world clock widget free?", a: "Yes. It's free for any website, personal or commercial, with no signup and no API key. The only condition is that you keep the small \"Powered by GlobalSync AI\" link and the one-line credit under the widget visible." },
   { q: "Does the widget track my visitors or set cookies?", a: "No. The widget page loads no analytics, no ads and sets no cookies. It reads the time from our server once so the clocks are right even if a visitor's device clock is off." },
   { q: "Will it handle daylight saving time?", a: "Yes. Every city uses the IANA time zone database, the same rules your operating system uses, so clocks change on the right date automatically." },
   { q: "Can I change the cities later?", a: "Yes. The cities are part of the iframe's URL. Come back to this page, pick new cities and replace the snippet, or edit the cities= part of the URL yourself." },
@@ -148,7 +148,7 @@ export default function EmbedPage() {
             <h2 className="font-heading text-2xl font-bold text-ink mb-3">The rules</h2>
             <ul className="list-disc ml-5 space-y-2 text-quiet leading-relaxed">
               <li>Free for personal and commercial sites.</li>
-              <li>Keep the &ldquo;Powered by GlobalSync AI&rdquo; link visible and unchanged.</li>
+              <li>Keep the &ldquo;Powered by GlobalSync AI&rdquo; link and the credit line under the widget visible and unchanged.</li>
               <li>The widget sets no cookies and loads no analytics or ads.</li>
               <li>Need a full converter instead? Link to the <Link to="/time-zone-converter" className="underline text-pine">Time Zone Converter</Link> or the <Link to="/meeting-planner" className="underline text-pine">Meeting Planner</Link>.</li>
             </ul>

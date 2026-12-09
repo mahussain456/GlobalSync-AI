@@ -492,7 +492,7 @@ async function run() {
     await checkPage(browser, 'Press Page', '/press', {});
     await checkPage(browser, 'Contact Page', '/contact', {});
     await checkPage(browser, 'Global Planner', '/global-meeting-planner-for-remote-teams', {});
-    await checkPage(browser, 'US & India Times', '/us-india-meeting-time', {});
+    await checkPage(browser, 'US & India Overlap', '/meeting-overlap/us-india', {});
 
     // Dashboard (pre-rendered, but noindex, excluded from sitemap)
     await checkPage(browser, 'App Dashboard', '/dashboard', { noIndex: true });

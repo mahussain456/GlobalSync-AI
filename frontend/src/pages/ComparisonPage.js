@@ -21,11 +21,12 @@ function FAQItem({ question, answer }) {
           ? <ChevronUp className="w-4 h-4 flex-shrink-0 mt-0.5 text-pine" />
           : <ChevronDown className="w-4 h-4 flex-shrink-0 mt-0.5 text-quiet" />}
       </button>
-      {open && (
-        <div className="pb-4 text-quiet text-sm leading-relaxed">
-          {answer}
-        </div>
-      )}
+      {/* Always in the HTML (hidden until opened) so the prerendered page and the
+          FAQPage schema carry the same answers. Rendering it only when open left
+          the static HTML with questions and no answers. */}
+      <div className="pb-4 text-quiet text-sm leading-relaxed" hidden={!open}>
+        {answer}
+      </div>
     </div>
   );
 }
@@ -35,6 +36,7 @@ export default function ComparisonPage() {
   const comparison = getComparison(slug);
 
   if (!comparison) return <Navigate to="/time-zone-converter" replace />;
+  if (comparison.mergedInto) return <Navigate to={comparison.mergedInto} replace />;
 
   const { h1, competitorName, metaTitle, metaDescription, competitorStrengths, globalSyncStrengths, verdict, faqs } = comparison;
 
@@ -172,7 +174,7 @@ export default function ComparisonPage() {
               {siblingComparisons.map(c => (
                 <Link
                   key={c.slug}
-                  to={`/compare/${c.slug}`}
+                  to={c.mergedInto || `/compare/${c.slug}`}
                   className="flex items-center justify-between bg-surface hover:bg-surface border border-line rounded-xl px-4 py-3.5 text-xs text-ink hover:text-pine transition-all"
                 >
                   <span className="line-clamp-1">{c.h1}</span>

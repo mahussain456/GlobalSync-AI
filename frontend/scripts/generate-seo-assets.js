@@ -60,9 +60,23 @@ const RATE_SNAPSHOT_DATE = (() => {
 // 信任页的编辑修订日期，与 src/lib/seo.js 里的 PAGE_DATES 保持一致。
 const REVISION_DATES = {
   '/methodology':      '2026-09-23',
-  '/editorial-policy': '2026-09-23',
+  '/editorial-policy': '2026-10-22',
   '/data-sources':     '2026-09-23',
 };
+
+// Guides carry their real last-edit date as dateModified in guidesData.js (also
+// used for the Article schema), so the sitemap can say when each one changed.
+// guidesData.js is an ES module with app imports, so read the two fields as text.
+const GUIDE_DATES = (() => {
+  const dates = {};
+  try {
+    const src = fs.readFileSync(path.join(__dirname, '../src/data/guidesData.js'), 'utf8');
+    const re = /slug: "([^"]+)",[\s\S]*?dateModified: "(\d{4}-\d{2}-\d{2})"/g;
+    let m;
+    while ((m = re.exec(src))) dates[`/guides/${m[1]}`] = m[2];
+  } catch (e) { /* no dates: lastmod is simply left out */ }
+  return dates;
+})();
 
 // A route whose prerendered HTML carries a noindex robots meta stays out of the
 // sitemap / IndexNow. Reading the built page keeps both in step with SEOHead.
@@ -74,6 +88,7 @@ function isNoindexRoute(route) {
 
 function lastmodFor(route) {
   if (REVISION_DATES[route]) return REVISION_DATES[route];
+  if (GUIDE_DATES[route]) return GUIDE_DATES[route];
   if (route.startsWith('/currency/') || route.startsWith('/freelance-rate/')) {
     return RATE_SNAPSHOT_DATE;
   }

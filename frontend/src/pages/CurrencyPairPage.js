@@ -45,7 +45,7 @@ function LiveRateWidget({ from, to, fromMeta, toMeta, rate, loading, refreshedSt
           {isFallback && (
             <div className="inline-flex items-center gap-1 bg-amber-500/20 text-amber-800 rounded-full px-2 py-0.5 text-[10px] font-semibold border border-amber-500/30 mb-2">
               <span className="w-1.5 h-1.5 bg-amber-400 rounded-full animate-pulse" />
-              Offline Cache Rates
+              Live feed unavailable, showing last saved rate
             </div>
           )}
           {loading ? (
@@ -445,9 +445,9 @@ export default function CurrencyPairPage() {
             <h2 className="font-heading text-xl font-bold text-ink mb-3">
               {fromMeta.code} to {toMeta.code} Exchange Rate Explained
             </h2>
-            <p className="text-quiet leading-relaxed mb-6">{pairData.context}</p>
-
-            <h3 className="font-semibold text-ink mb-2 mt-4 text-base">Key Drivers for {fromMeta.code}/{toMeta.code}</h3>
+            {/* pairData.context is already shown under "About the ... Exchange Rate" above;
+                repeating it here made every currency page carry the same paragraph twice. */}
+            <h3 className="font-semibold text-ink mb-2 text-base">Key Drivers for {fromMeta.code}/{toMeta.code}</h3>
             <p className="text-quiet text-sm leading-relaxed mb-4">
               <strong className="text-quiet">Interest rate differentials.</strong> If the central bank for {fromMeta.code} raises interest rates faster than the bank for {toMeta.code}, {fromMeta.code} often strengthens as it attracts more capital seeking higher yields. Conversely, when rates fall, the currency tends to weaken.
             </p>

@@ -29,7 +29,7 @@ export const SOCIAL_PROOF = {
     { value: "160+", label: "currencies, live rates refreshed every minute" },
     { value: "85+", label: "cities in the time zone tools" },
     { value: "12", label: "freelance rate corridors" },
-    { value: "0", label: "signups needed to use any tool" },
+    { value: "Free", label: "every tool, no signup or account needed" },
   ],
 };
 
