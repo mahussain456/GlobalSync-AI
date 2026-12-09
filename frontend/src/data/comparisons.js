@@ -118,5 +118,40 @@ export const COMPARISONS = [
 ];
 
 export function getComparison(slug) {
-  return COMPARISONS.find(c => c.slug === slug) ?? null;
+  const base = COMPARISONS.find(c => c.slug === slug);
+  if (!base) return null;
+  const d = COMPARISON_DETAILS[slug] || {};
+  return { ...base, ...d, faqs: [...base.faqs, ...(d.extraFaqs || [])] };
 }
+
+// ─── Long-form content per comparison (rendered by ComparisonPage) ────────────
+// intro: paragraphs under the H1. table: feature rows (true / false / string).
+// whoFor: when to pick each tool. extraFaqs: appended to faqs.
+// Keep competitor claims to things that are publicly visible on their sites.
+export const COMPARISON_DETAILS = {
+  "every-time-zone-alternative": {
+    intro: [
+      "Every Time Zone is known for one beautifully simple idea: a single horizontal timeline with your cities stacked on top of each other, and a slider you drag to see what time it is everywhere at once. It looks great, loads fast and is easy to share with a teammate.",
+      "Where it stops is everything around that moment. There is no currency conversion, no rate math for freelancers and no ready-made pages that answer common questions like how many hours ahead Sydney is from San Francisco. GlobalSync AI keeps a visual timeline in its Meeting Planner but adds the tools remote workers reach for next.",
+      "This comparison covers what each tool does well and who each one suits.",
+    ],
+    table: [
+      { feature: "Visual timeline across several cities", gs: "Meeting Planner timeline", comp: true },
+      { feature: "Shareable link to a specific time", gs: true, comp: true },
+      { feature: "Export to Google Calendar, Outlook or Apple Calendar (.ics)", gs: true, comp: false },
+      { feature: "Type a request in plain English", gs: true, comp: false },
+      { feature: "Hour-by-hour conversion pages for popular pairs (e.g. EST to IST)", gs: true, comp: false },
+      { feature: "Live currency converter (160+ currencies)", gs: true, comp: false },
+      { feature: "Freelance rate converter by country", gs: true, comp: false },
+      { feature: "Embeddable world clock for your own site", gs: true, comp: false },
+    ],
+    whoFor: {
+      comp: "You want the cleanest possible single-screen view of a few time zones and nothing else.",
+      gs: "You want that view plus currency, rate and invoicing tools for working with people in other countries.",
+    },
+    extraFaqs: [
+      { q: "Is Every Time Zone free?", a: "The main Every Time Zone timeline is free to use in the browser. GlobalSync AI's core time and currency tools are free as well, without an account." },
+      { q: "What is the best Every Time Zone alternative with currency conversion?", a: "GlobalSync AI combines time zone tools with a live currency converter covering 160+ currencies and a freelance rate converter, so you can schedule a call and price the work in one place." },
+    ],
+  },
+};
