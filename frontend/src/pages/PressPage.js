@@ -27,22 +27,22 @@ export default function PressPage() {
 
         <section className="mb-10 bg-surface  rounded-xl border border-line p-7 space-y-6">
           <div>
-            <h2 className="font-heading text-xl font-bold text-ink mb-3">Product Description & Mission Statement</h2>
+            <h2 className="font-heading text-xl font-bold text-ink mb-3">What GlobalSync AI Is</h2>
             <p className="text-quiet leading-relaxed">
-              GlobalSync AI is a free, web-based utility toolkit designed for remote teams, freelancers, and global businesses. By combining high-performance world clocks, calendar overlap planners, live mid-market exchange rates and invoice tools, GlobalSync AI acts as a calm control center that resolves the daily friction of cross-border operations.
+              GlobalSync AI is a free set of web tools for remote teams, freelancers and businesses that work across countries: world clocks, a meeting planner, live mid-market exchange rates, a freelance rate calculator and an invoice builder, in one place.
             </p>
           </div>
 
           <div>
             <h2 className="font-heading text-xl font-bold text-ink mb-3">Official Company & Product Boilerplate</h2>
             <p className="text-quiet leading-relaxed">
-              Founded in 2026, GlobalSync AI is an independent software project dedicated to promoting healthy asynchronous working practices. Core conversion and meeting tools are free without signup. Saved teams and invoice exports have limits displayed in the tools; Pro upgrades are not currently available. GlobalSync AI is designed to protect employee personal time, reduce timezone scheduling bias, and provide transparent financial metrics for remote contractors globally.
+              GlobalSync AI is an independent project founded in 2026 by Ahmed Hussain. The conversion and meeting tools are free and need no signup. Saved teams and invoice exports have limits shown in each tool, and there is no paid plan at the moment.
             </p>
           </div>
 
           <div className="border-l border-line pl-6 py-2 my-8 italic text-quiet">
             <p className="text-base leading-relaxed mb-2">
-              "Managing time zones and currency fees shouldn't require mental gymnastics. We built GlobalSync AI to automate these calculations using authoritative public databases and clean interbank feeds, allowing distributed teams to collaborate respectfully and contract transparently."
+              "I kept booking calls at 2 AM for someone on my team and losing money on invoices I didn't fully understand. GlobalSync AI does the time zone and currency math so nobody has to do it in their head."
             </p>
             <cite className="text-xs font-semibold text-pine block not-italic">— Ahmed Hussain, Founder of GlobalSync AI</cite>
           </div>
@@ -79,7 +79,7 @@ export default function PressPage() {
           <h3 className="font-heading text-lg font-bold text-ink mb-2">Founder bio</h3>
           <p className="text-quiet leading-relaxed">
             Ahmed Hussain is the founder of GlobalSync AI. With over a decade of experience in software engineering and managing distributed
-            international teams, he designs free, data-driven tools that resolve the daily friction of working across multiple time zones and currencies.
+            international teams, he builds free tools for people who work across time zones and currencies.
           </p>
         </section>
 

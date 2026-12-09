@@ -310,7 +310,7 @@ export default function InvoicePage() {
       doc.setFont("helvetica", "bold");
       doc.setFontSize(8.5);
       doc.setTextColor(200, 169, 106); // gold watermark
-      doc.text("Powered by GlobalSync AI — Invoice generated free at globalsync-ai.com", 20, 275);
+      doc.text("Invoice made with GlobalSync AI, free at globalsync-ai.com", 20, 275);
     }
 
     return doc;

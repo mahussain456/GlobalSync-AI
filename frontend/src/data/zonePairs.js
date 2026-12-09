@@ -175,7 +175,7 @@ export const ZONE_META = {
     dstEnd: 'First Sunday in April',
     dstStartDate: '2026-09-27',
     dstEndDate: '2026-04-05',
-    dstNote: 'New Zealand observes DST from the last Sunday in September to the first Sunday in April. NZST (UTC+12) moves to NZDT (UTC+13) — the furthest ahead any populated zone gets from UTC.',
+    dstNote: 'New Zealand observes DST from the last Sunday in September to the first Sunday in April. NZST (UTC+12) moves to NZDT (UTC+13), which puts New Zealand among the first places in the world to start each day.',
   },
   'UTC': {
     fullName: 'Coordinated Universal Time',

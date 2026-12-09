@@ -17,7 +17,7 @@ export default function DataSourcesPage() {
         <h1 className="text-3xl font-bold mb-6 font-heading text-ink">GlobalSync AI Data Sources</h1>
         <div className="prose meridian-prose max-w-none text-quiet text-sm leading-relaxed space-y-6">
           <p>
-            GlobalSync AI is committed to transparency, reliability, and data integrity. This page outlines the specific time zone, exchange rate, and scheduling data sources used to power our utilities, along with details on update frequencies and methodology.
+            This page lists where GlobalSync AI gets its time zone and exchange rate data, how often it updates, and what the numbers do and do not include.
           </p>
 
           <h2 className="text-xl font-bold text-ink mt-8 mb-3">Time Zone Data Sources</h2>
@@ -42,15 +42,15 @@ export default function DataSourcesPage() {
 
           <h2 className="text-xl font-bold text-ink mt-8 mb-3">How GlobalSync AI Calculates Meeting Overlap</h2>
           <p>
-            Our Meeting Planner uses a standard, equitable overlap algorithm. By default, it defines "fair working hours" as 9:00 AM to 5:00 PM local time in each participant's zone. The algorithm maps all selected cities to Coordinated Universal Time (UTC), identifies overlapping hours, and generates a visual grid. It calculates a Meeting Overlap Score (from 0 to 100) based on how many participants are within standard working hours, flag-warning users of late-night or early-morning conflicts to promote respectful scheduling.
+            The meeting planner uses 9 AM to 5 PM local time as default working hours for each city, and you can change them. It converts every city to UTC for the date you choose, checks each 15-minute start time, and only offers meetings that fit fully inside everyone's working hours. If no slot works, it tells you.
           </p>
 
           <h2 className="text-xl font-bold text-ink mt-8 mb-3">Learn More & Support</h2>
           <p>
-            For a deeper dive into our calculations, technology stack, and AI parameters, explore our detailed <Link to="/methodology" className="text-pine hover:underline">Methodology Page</Link>.
+            The <Link to="/methodology" className="text-pine hover:underline">methodology page</Link> goes into more detail on the calculations and the one AI feature.
           </p>
           <p>
-            If you have questions about our data feeds, identify a database inaccuracy, or want to suggest a new feature, please get in touch via the <Link to="/contact" className="text-pine hover:underline">Contact Page</Link>.
+            If you spot a wrong number or want to suggest a feature, get in touch through the <Link to="/contact" className="text-pine hover:underline">Contact Page</Link>.
           </p>
         </div>
       </main>

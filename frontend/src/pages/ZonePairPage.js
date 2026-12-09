@@ -132,7 +132,7 @@ export default function ZonePairPage() {
     ? `${absDiffHours}h ${absDiffMins}m`
     : `${absDiffHours} hour${absDiffHours !== 1 ? "s" : ""}`;
 
-  const seoTitle = `${from} to ${to} Converter — Current Time Difference`;
+  const seoTitle = `${from} to ${to} Converter: Current Time Difference`;
   const seoDesc  = `Convert ${from} to ${to} instantly. ${offsetSentence} View 24-hour schedule alignment, business hour overlap, and seasonal DST transition rules.`;
 
   // JSON-LD schemas
@@ -229,7 +229,7 @@ export default function ZonePairPage() {
         {/* 24-hour conversion table */}
         <section className="mb-10" aria-labelledby="table-heading">
           <h2 id="table-heading" className="font-heading text-xl font-bold text-ink mb-4">
-            {from} to {to} — Full 24-Hour Conversion Table
+            {from} to {to}: Full 24-Hour Conversion Table
           </h2>
           <p className="text-quiet text-sm mb-4">
             The table below shows what time it is in {toMeta.fullName ?? to} for every hour of the day in {fromMeta.fullName ?? from},
@@ -366,7 +366,7 @@ export default function ZonePairPage() {
                   {meta.observesDST
                     ? <Sun className="w-4 h-4 text-amber-800" />
                     : <Clock className="w-4 h-4 text-quiet" />}
-                  <span className="font-semibold text-ink text-sm">{abbr} — {meta.fullName ?? abbr}</span>
+                  <span className="font-semibold text-ink text-sm">{abbr}: {meta.fullName ?? abbr}</span>
                 </div>
                 {meta.observesDST ? (
                   <>
@@ -387,7 +387,7 @@ export default function ZonePairPage() {
                 ) : (
                   <>
                     <div className="flex items-center gap-2 mb-1">
-                      <span className="inline-block bg-gem-sage/10 text-quiet text-xs rounded-full px-2 py-0.5">No DST — fixed offset</span>
+                      <span className="inline-block bg-gem-sage/10 text-quiet text-xs rounded-full px-2 py-0.5">No DST, fixed offset</span>
                     </div>
                     <div className="text-quiet text-sm mt-2">
                       Year-round: <span className="text-ink font-mono">{formatUTCOffset((meta.stdOffsetHours ?? 0) * 60)}</span>

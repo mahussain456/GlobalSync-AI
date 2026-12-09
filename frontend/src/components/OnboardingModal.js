@@ -55,7 +55,7 @@ export default function OnboardingModal({ onComplete }) {
               <span className="gradient-text">Let's sync</span>
             </h2>
             <p className="text-quiet text-sm mb-8 leading-relaxed">
-              Enter your name and email to get started — no password, no subscription. Just free access.
+              Enter your name and email to get started. No password and no subscription.
             </p>
 
             {/* Form */}
@@ -95,7 +95,7 @@ export default function OnboardingModal({ onComplete }) {
                 ) : (
                   <>
                     <Sparkles className="w-4 h-4" />
-                    Get Started — It's Free
+                    Get Started, It's Free
                     <ArrowRight className="w-4 h-4" />
                   </>
                 )}

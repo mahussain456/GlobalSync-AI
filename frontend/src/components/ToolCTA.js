@@ -3,7 +3,7 @@ import { ArrowRight, Sparkles } from "lucide-react";
 
 export default function ToolCTA({
   title = "Try GlobalSync AI Tools",
-  description = "Convert time zones, calculate freelance currency rates, and plan global team meetings effortlessly.",
+  description = "Convert time zones, calculate freelance currency rates, and find meeting times that work in every city.",
   primaryLink = "/time-zone-converter",
   primaryText = "Open Time Zone Converter",
   secondaryLink = "/meeting-planner",

@@ -34,10 +34,10 @@ export default function AboutPage() {
             Hi, I'm Ahmed Hussain. A few years ago, I was managing a completely distributed engineering team spread across New York, London, and Tokyo. I cannot tell you how many times I accidentally scheduled a critical client call when it was 2 AM for one of our lead developers, or how much money I lost on freelance invoices because I didn't understand the hidden bank fees in currency conversions.
           </p>
           <p className="text-quiet leading-relaxed mb-4">
-            I got tired of having 14 browser tabs open just to figure out what time it was, so I built GlobalSync AI. It's a toolkit designed specifically to eliminate the friction of working globally. Unlike clunky dropdown menus on standard time converters, I hooked this up to an AI so you can just type naturally—like <em>"Best meeting time for London, Dubai, and Mumbai"</em> or <em>"Convert 500 dollars to euros."</em>
+            I got tired of having 14 browser tabs open just to figure out what time it was, so I built GlobalSync AI. It puts the time zone, meeting and currency tools I kept reaching for in one place. You can also skip the dropdowns and type a question in plain English, like <em>"Best meeting time for London, Dubai, and Mumbai"</em> or <em>"Convert 500 dollars to euros."</em>
           </p>
           <p className="text-quiet leading-relaxed">
-            I kept it completely free. There are no paywalls, no forced account signups, and no aggressive tracking. My goal is just to make remote work a little less exhausting for everyone.
+            It's free, with no signup required for the core tools. I want it to save people the small, repeated hassles that come with working across countries.
           </p>
         </section>
 
@@ -46,7 +46,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {[
               { icon: Clock, color: "blue", title: "Time Zone Converter", desc: "See live local clocks for 85+ cities worldwide. Compare time zones side by side and identify who is in the office right now.", link: "/time-zone-converter" },
-              { icon: TrendingUp, color: "emerald", title: "Currency Converter", desc: "Get live exchange rates for 160+ currencies worldwide — from USD, EUR, GBP, and JPY to INR, PKR, AED, NGN, and beyond.", link: "/currency-converter" },
+              { icon: TrendingUp, color: "emerald", title: "Currency Converter", desc: "Get live exchange rates for 160+ currencies worldwide, from USD, EUR, GBP and JPY to INR, PKR, AED and NGN.", link: "/currency-converter" },
               { icon: Users, color: "orange", title: "Meeting Planner", desc: "Automatically find the business-hour overlap between up to 5 cities. Get the best meeting time displayed in every city's local time.", link: "/meeting-planner" },
             ].map(({ icon: Icon, color, title, desc, link }) => {
               const styles = {
@@ -100,7 +100,7 @@ export default function AboutPage() {
                 <h3 className="font-semibold text-ink">Ahmed Hussain</h3>
                 <div className="text-sm text-pine mb-2">Founder & Developer</div>
                 <p className="text-sm text-quiet leading-relaxed mb-2">
-                  I'm a developer and remote work advocate who got tired of the mental math required to manage global teams. I built GlobalSync AI to solve my own scheduling nightmares, and now I'm sharing it with you.
+                  I'm a developer who got tired of doing time zone math in my head while managing teams in different countries. I built GlobalSync AI for my own scheduling problems and opened it up for anyone to use.
                 </p>
                 <div className="flex gap-3 mt-2">
                   <a href="https://x.com/GlobalSyncAI" target="_blank" rel="noopener noreferrer me" className="text-sm text-pine hover:underline">X (Twitter)</a>
@@ -115,7 +115,7 @@ export default function AboutPage() {
                 <h3 className="font-semibold text-ink">Global Contributors</h3>
                 <div className="text-sm text-pine mb-2">The Remote Community</div>
                 <p className="text-sm text-quiet leading-relaxed">
-                  This tool wouldn't be possible without the ongoing feedback from digital nomads, freelance designers, and remote engineering teams who constantly tell me how to make it better.
+                  A lot of what's here came from feedback by freelancers, remote workers and distributed teams who use it. If something is missing or wrong, tell me.
                 </p>
               </div>
             </div>
