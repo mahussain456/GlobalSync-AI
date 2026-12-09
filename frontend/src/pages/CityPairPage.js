@@ -237,7 +237,7 @@ export default function CityPairPage() {
 
   if (!cityA || !cityB || !pairData) return <Navigate to="/time-zone-converter" replace />;
   const title = `${cityA.name} to ${cityB.name} Time`;
-  const h1 = `${cityA.name} to ${cityB.name} Time Converter — Live World Clock`;
+  const h1 = `${cityA.name} to ${cityB.name} Time Converter and Live Clock`;
 
   const relatedPairs = getRelatedCityPairs(normalizedPair, 6)
     .map(slug => ({ slug, pair: getCityPair(slug) }))
@@ -275,8 +275,8 @@ export default function CityPairPage() {
           </div>
 
           <p className="text-quiet text-lg leading-relaxed max-w-2xl">
-            Live local time for {cityA.name} and {cityB.name} — updated every second.
-            Find the best meeting window and understand the {cityA.abbr} to {cityB.abbr} time difference instantly.
+            Live local time in {cityA.name} and {cityB.name}, updated every second.
+            See the {cityA.abbr} to {cityB.abbr} time difference and the best hours to meet.
           </p>
         </header>
 
@@ -315,16 +315,16 @@ export default function CityPairPage() {
           </h2>
           <div className="space-y-3 text-quiet text-sm leading-relaxed">
             <p>
-              The {cityA.abbr} to {cityB.abbr} corridor is one of the most navigated in global remote work. With {cityA.name} serving as {cityA.role} and {cityB.name} as {cityB.role}, this pairing spans real geographic, cultural, and scheduling challenges that benefit from deliberate team habits.
+              {cityA.name} is {cityA.role}, and {cityB.name} is {cityB.role}, so plenty of teams work across both. A few habits make it much easier.
             </p>
             <p>
-              <strong className="text-quiet">For synchronous collaboration:</strong> Use the time converter above to identify the exact window where both cities fall within their standard 9 AM–5 PM workday. Schedule recurring standups at a fixed local time each week — and always double-check ahead of Daylight Saving Time switches, which can silently shift the gap by an hour on one side without the other team noticing.
+              <strong className="text-quiet">For synchronous collaboration:</strong> Use the converter above to find the hours when both cities are between 9 AM and 5 PM. Keep recurring meetings at a fixed local time, and check them in the weeks around daylight saving changes, when the gap can move by an hour for one side only.
             </p>
             <p>
-              <strong className="text-quiet">For asynchronous workflows:</strong> Leave detailed written updates at the close of your workday so the other city can action them at the start of theirs. Tools like Loom (async video), Notion or Confluence (shared documentation), and Linear or Jira (project tracking) are the backbone of effective async work across the {cityA.name}–{cityB.name} corridor. The more context you provide in each async message, the fewer back-and-forth roundtrips you create.
+              <strong className="text-quiet">For asynchronous workflows:</strong> End your day with a written update the other city can act on when they start. Short recorded videos (Loom), shared docs (Notion, Confluence) and a task tracker (Linear, Jira) cover most of what a call would. Put enough context in each message that nobody has to wait a day to ask a follow-up question.
             </p>
             <p>
-              <strong className="text-quiet">On meeting fairness:</strong> When the overlap window is small or inconvenient for one side, rotate who takes the off-hours call. A schedule that permanently assigns early mornings to one team or late evenings to another creates invisible resentment. Document the rotation explicitly and review it quarterly. Teams that share the inconvenience equitably maintain stronger collaboration and lower turnover.
+              <strong className="text-quiet">On meeting fairness:</strong> If the overlap is small, take turns with the early or late slot. When one team always gets the 7 AM call, people notice, even if nobody says so. Write the rotation down and look at it again every few months.
             </p>
           </div>
         </section>
@@ -336,7 +336,7 @@ export default function CityPairPage() {
               ⚠️ Daylight Saving Time Note
             </h2>
             <p className="text-amber-800 text-sm leading-relaxed">
-              <strong>{DSTcities}</strong> observe{DSTcities.includes(" and ") ? "" : "s"} Daylight Saving Time, which means the time gap between {cityA.name} and {cityB.name} shifts by 1 hour seasonally. Always verify with the live clocks above — especially around the spring and fall DST switch dates.
+              <strong>{DSTcities}</strong> observe{DSTcities.includes(" and ") ? "" : "s"} Daylight Saving Time, which means the time gap between {cityA.name} and {cityB.name} shifts by 1 hour seasonally. Check the live clocks above, especially in March, April, October and November.
             </p>
           </section>
         )}

@@ -9,7 +9,7 @@ export default function NotFoundPage() {
     <div className="min-h-screen flex flex-col bg-paper">
       <SEOHead
         rawTitle="Page Not Found | GlobalSync AI"
-        description="The page you were looking for could not be found. Return to GlobalSync AI — free time zone converter, currency converter, and meeting planner."
+        description="The page you were looking for could not be found. Return to GlobalSync AI for the free time zone converter, currency converter, and meeting planner."
         canonical="/404"
         noIndex={true}
       />
@@ -36,7 +36,7 @@ export default function NotFoundPage() {
         </div>
 
         <h1 className="font-heading text-2xl md:text-3xl font-bold text-ink mb-3">
-          404 — Requested Page Was Not Found
+          404: Page Not Found
         </h1>
         <p className="text-quiet text-sm md:text-base max-w-sm mb-10 leading-relaxed">
           The page you're looking for doesn't exist or has been moved. Head back home to sync with the world.

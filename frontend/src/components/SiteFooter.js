@@ -21,7 +21,7 @@ export default function SiteFooter() {
             />
           </Link>
           <p className="text-sm text-gem-sage mb-6 leading-relaxed">
-            One calm control center for global schedules, meeting overlaps, and currency conversion. Built for the modern remote workforce.
+            Time zones, meeting times and currency conversion in one place, for people who work across countries.
           </p>
           <div className="flex items-center gap-4">
             <a href="https://github.com/mahussain456/GlobalSync-AI" aria-label="GlobalSync AI on GitHub" className="text-gem-sage hover:text-gem-gold transition-colors"><Github className="w-5 h-5" /></a>

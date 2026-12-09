@@ -269,7 +269,7 @@ export default function InvoiceIntelligencePage() {
             {/* Payout Breakdown glass card */}
             <div className="bg-surface border border-line rounded-xl p-6  space-y-5">
               <h2 className="font-heading font-bold text-ink text-lg flex items-center gap-2 border-b border-line pb-4">
-                <TrendingUp className="w-5 h-5 text-pine" /> Comprehensive Net Payout & Fee Analysis
+                <TrendingUp className="w-5 h-5 text-pine" /> Net Payout and Fees
               </h2>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -327,7 +327,7 @@ export default function InvoiceIntelligencePage() {
                 <ShieldCheck className="w-5 h-5 text-pine shrink-0" /> Recommended Invoice Buffer
               </h3>
               <p className="text-xs text-quiet leading-relaxed">
-                To counter platform fees and rate markups, adjust your invoice gross amount. By billing the amount below, you guarantee your net home currency yield matches your target.
+                To cover platform fees and exchange rate markups, invoice the amount below. If the fees and rate stay as entered, what lands in your account will match your target.
               </p>
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-surface border border-line p-4 rounded-2xl">

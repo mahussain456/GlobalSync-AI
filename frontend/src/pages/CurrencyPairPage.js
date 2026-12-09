@@ -55,7 +55,7 @@ function LiveRateWidget({ from, to, fromMeta, toMeta, rate, loading, refreshedSt
               1 {from.toUpperCase()} = {fmt(rate)} {to.toUpperCase()}
             </div>
           ) : (
-            <div className="text-quiet text-sm">Rate unavailable — try the full converter</div>
+            <div className="text-quiet text-sm">Rate unavailable. Try the full converter</div>
           )}
           {/* refreshedStr is pre-formatted on both prerender and client — no mismatch */}
           <div className="text-xs text-zinc-400 mt-1">
@@ -265,7 +265,7 @@ function QuickConvertWidget({ rate, fromMeta, toMeta }) {
       {/* Quick reference table — clickable amounts */}
       {effectiveRate && (
         <div>
-          <div className="text-xs text-zinc-400 uppercase tracking-wide mb-3 font-medium">Quick Reference — click to convert</div>
+          <div className="text-xs text-zinc-400 uppercase tracking-wide mb-3 font-medium">Quick reference: click an amount to convert</div>
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
             {QUICK_AMOUNTS.map(a => (
               <button
@@ -366,14 +366,14 @@ export default function CurrencyPairPage() {
 
         {/* H1 */}
         <header className="mb-8"><h1 className="font-heading text-3xl md:text-4xl font-bold text-ink mb-3">
-            {fromMeta.code} to {toMeta.code} Live Exchange Rate — {fromMeta.name} to {toMeta.name}
+            {fromMeta.code} to {toMeta.code} Live Exchange Rate: {fromMeta.name} to {toMeta.name}
           </h1>
           <div className="inline-flex items-center gap-2 bg-gem-gold/10 text-pine rounded-full px-3 py-1 text-xs font-medium mb-4 border border-line">
             <TrendingUp className="w-3.5 h-3.5" /> Live Rate · 160+ Currencies · Free
           </div>
 
           <p className="text-quiet text-lg leading-relaxed max-w-2xl">
-            Real-time {fromMeta.name} to {toMeta.name} exchange rate. Free converter with live data — no account required.
+            Real-time {fromMeta.name} to {toMeta.name} exchange rate. Free converter with live data, no account required.
           </p>
         </header>
 
@@ -411,7 +411,7 @@ export default function CurrencyPairPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
             {[fromMeta, toMeta].map(c => (
               <div key={c.code} className="bg-surface rounded-xl p-4">
-                <div className="font-semibold text-quiet text-sm mb-1">{c.code} — {c.name}</div>
+                <div className="font-semibold text-quiet text-sm mb-1">{c.code}: {c.name}</div>
                 <div className="text-xs text-quiet">{c.description}.</div>
               </div>
             ))}
@@ -425,16 +425,16 @@ export default function CurrencyPairPage() {
           </h2>
           <div className="space-y-3 text-quiet text-sm leading-relaxed">
             <p>
-              The {fromMeta.name} to {toMeta.name} exchange rate is more than a financial statistic — for anyone who earns, spends, or invoices across these two currencies, it directly determines their real-world purchasing power. A 5% shift in {fromMeta.code}/{toMeta.code} over a quarter changes the value of every invoice, salary payment, or remittance sent between these currencies.
+              If you earn in one of these currencies and spend in the other, this rate is part of your pay. A 5% move in {fromMeta.code}/{toMeta.code} over a few months changes the value of every invoice, salary or transfer between them by the same 5%.
             </p>
             <p>
-              <strong className="text-quiet">The mid-market rate vs. what you actually receive.</strong> The rate shown above is the mid-market rate — the true benchmark used between major banks. When you convert through a bank or payment app, the provider adds a margin: traditional banks typically charge 2–4% above mid-market; specialist services like Wise, Revolut, or Remitly charge 0.5–1.5%. On a {fromMeta.symbol}10,000 conversion, a 3% bank margin costs about {fromMeta.symbol}300, while a 1% specialist margin costs about {fromMeta.symbol}100. Always compare the total amount you receive, not just the headline rate.
+              <strong className="text-quiet">The mid-market rate vs. what you actually receive.</strong> The rate above is the mid-market rate, the midpoint between what banks buy and sell at. Whoever converts your money adds a margin on top. Traditional banks often take 2 to 4%, and specialist services such as Wise, Revolut or Remitly usually take 0.5 to 1.5%. On a {fromMeta.symbol}10,000 conversion, a 3% bank margin costs about {fromMeta.symbol}300, while a 1% specialist margin costs about {fromMeta.symbol}100. So compare the amount that actually arrives, not the advertised rate or fee.
             </p>
             <p>
-              <strong className="text-quiet">Timing your conversions.</strong> The 7-day trend chart above shows recent momentum in the {fromMeta.code}/{toMeta.code} pair. A rising chart means {fromMeta.code} is buying more {toMeta.code} than last week. A falling chart means the opposite. For large or predictable conversions, monitoring this trend can meaningfully improve your outcome — though short-term trends do not predict future movements. Convert when rates are favorable rather than on a rigid fixed schedule.
+              <strong className="text-quiet">Timing your conversions.</strong> The 7-day chart shows where the rate has been this week. If the line is going up, one {fromMeta.code} buys more {toMeta.code} than it did a few days ago. It does not tell you where the rate goes next. For a large amount, splitting the conversion over a few days is a simple way to avoid landing on one bad day.
             </p>
             <p className="pt-2 border-t border-line">
-              <strong className="text-quiet">Popular Global Corridors:</strong> Compare live rates for major freelance corridors including <Link to="/currency/usd-to-pkr" className="text-pine hover:underline">USD to PKR</Link>, <Link to="/currency/usd-to-inr" className="text-pine hover:underline">USD to INR</Link>, <Link to="/currency/usd-to-php" className="text-pine hover:underline">USD to PHP</Link>, <Link to="/currency/usd-to-cad" className="text-pine hover:underline">USD to CAD</Link>, and <Link to="/currency/eur-to-gbp" className="text-pine hover:underline">EUR to GBP</Link>.
+              <strong className="text-quiet">Other popular rates:</strong> <Link to="/currency/usd-to-pkr" className="text-pine hover:underline">USD to PKR</Link>, <Link to="/currency/usd-to-inr" className="text-pine hover:underline">USD to INR</Link>, <Link to="/currency/usd-to-php" className="text-pine hover:underline">USD to PHP</Link>, <Link to="/currency/usd-to-cad" className="text-pine hover:underline">USD to CAD</Link>, and <Link to="/currency/eur-to-gbp" className="text-pine hover:underline">EUR to GBP</Link>.
             </p>
           </div>
         </section>
@@ -513,7 +513,7 @@ export default function CurrencyPairPage() {
         <section className="mb-8 bg-surface  rounded-xl text-ink border border-line rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
             <h2 className="font-heading text-xl font-bold mb-1">Convert any amount or currency</h2>
-            <p className="text-zinc-400 text-sm">160+ currencies, 7-day trend charts, and AI natural language input — free, no account needed.</p>
+            <p className="text-zinc-400 text-sm">160+ currencies, 7-day charts and plain-English questions. Free, no account needed.</p>
           </div>
           <Link
             to="/currency-converter"

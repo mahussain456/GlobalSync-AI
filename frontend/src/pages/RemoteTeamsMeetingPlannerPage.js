@@ -35,19 +35,19 @@ export default function RemoteTeamsMeetingPlannerPage() {
           <h2 className="text-2xl font-bold text-ink mb-4">How Remote Teams Schedule Fair Meetings</h2>
           <div className="prose meridian-prose max-w-none text-quiet">
             <p>
-              When a team is distributed across New York, London, and Tokyo, finding a meeting time isn't about convenience—it's about fairness. Over time, recurring late-night or early-morning meetings lead to burnout for team members in marginalized time zones.
+              With a team in New York, London and Tokyo, there is no time that suits everyone, so the real question is who takes the bad slot. If it is always the same people, the 7 AM and 10 PM calls add up and wear them down.
             </p>
             <h3 className="text-xl font-semibold text-ink mt-8 mb-3">1. Map the Overlap</h3>
             <p>
-              Always start by identifying the "Golden Overlap"—the hours where standard business hours (usually 9 AM to 5 PM local time) overlap for all participants.
+              Start by finding the hours when everyone is inside their normal working day, usually 9 AM to 5 PM local time. For some city combinations that window is a couple of hours. For others it does not exist.
             </p>
             <h3 className="text-xl font-semibold text-ink mt-8 mb-3">2. Rotate the Burden</h3>
             <p>
-              When no clean overlap exists, implement a rotating meeting schedule. This ensures that no single region permanently bears the burden of taking 10 PM calls.
+              If there is no shared window, rotate the meeting time so each region takes the early or late slot in turn, and write the rotation down so it actually happens.
             </p>
-            <h3 className="text-xl font-semibold text-ink mt-8 mb-3">3. Use the AI Meeting Score</h3>
+            <h3 className="text-xl font-semibold text-ink mt-8 mb-3">3. Let the Planner Check Every Slot</h3>
             <p>
-              GlobalSync AI introduces the AI Meeting Overlap Score, which evaluates any proposed time slot from 0 to 100 based on local time fairness, weekend collisions, and lunch-hour disruptions.
+              The meeting planner checks every 15-minute start time on the date you pick and only offers slots that fall inside everyone's working hours. If there is no such slot, it says so instead of quietly suggesting one at 2 AM.
             </p>
             <h3 className="text-xl font-semibold text-ink mt-8 mb-3">Related resources</h3>
             <ul>
