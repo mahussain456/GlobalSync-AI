@@ -39,7 +39,7 @@ function normalizeMetaDescription(desc) {
   }
   let cleaned = desc.trim().replace(/\s+/g, " ");
   if (cleaned.length < 50) {
-    cleaned = `${cleaned} — Powered by GlobalSync AI free time zone & currency tools.`;
+    cleaned = `${cleaned} Free time zone and currency tools from GlobalSync AI.`;
   }
   if (cleaned.length > 158) {
     const truncated = cleaned.slice(0, 155);
@@ -99,7 +99,7 @@ export default function SEOHead({
   }
 
   const socialImage = `${BASE_URL}/globalsync-ai-logo-1600x400.png`;
-  const imageAlt = `${BRAND} — Free Time Zone & Currency Converter`;
+  const imageAlt = `${BRAND}: Free Time Zone & Currency Converter`;
 
   return (
     <>

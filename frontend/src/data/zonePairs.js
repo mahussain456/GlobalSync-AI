@@ -21,7 +21,7 @@ export const ZONE_META = {
     dstEnd: 'First Sunday in November',
     dstStartDate: '2026-03-08',
     dstEndDate: '2026-11-01',
-    dstNote: 'The US observes Daylight Saving Time. Clocks spring forward 1 hour on the second Sunday in March and fall back on the first Sunday in November. During EDT (UTC−4), the gap to IST narrows by 1 hour.',
+    dstNote: 'The US observes Daylight Saving Time. Clocks spring forward 1 hour on the second Sunday in March and fall back on the first Sunday in November, moving Eastern Time from EST (UTC−5) to EDT (UTC−4).',
   },
   'America/Los_Angeles': {
     fullName: 'Pacific Time',
@@ -175,7 +175,7 @@ export const ZONE_META = {
     dstEnd: 'First Sunday in April',
     dstStartDate: '2026-09-27',
     dstEndDate: '2026-04-05',
-    dstNote: 'New Zealand observes DST from the last Sunday in September to the first Sunday in April. NZST (UTC+12) moves to NZDT (UTC+13) — the furthest ahead any populated zone gets from UTC.',
+    dstNote: 'New Zealand observes DST from the last Sunday in September to the first Sunday in April. NZST (UTC+12) moves to NZDT (UTC+13), which puts New Zealand among the first places in the world to start each day.',
   },
   'UTC': {
     fullName: 'Coordinated Universal Time',

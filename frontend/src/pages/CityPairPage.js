@@ -137,11 +137,46 @@ function CustomTimeConverter({ cityA, cityB }) {
   );
 }
 
+// ─── Season note for the table ─────────────────────────────────────────────────
+// The table uses today's offsets, and the prerendered HTML freezes them at build
+// time. Saying which offsets (and so which season) it shows, and what the gap is
+// the rest of the year, keeps the page right in both halves of the year.
+function offsetAt(tz, date) {
+  const parts = new Intl.DateTimeFormat("en-US", { timeZone: tz, timeZoneName: "longOffset" }).formatToParts(date);
+  const name = (parts.find(p => p.type === "timeZoneName") || {}).value || "GMT";
+  const m = name.match(/GMT([+-])(\d{2}):?(\d{2})?/);
+  return m ? (m[1] === "-" ? -1 : 1) * (parseInt(m[2], 10) * 60 + parseInt(m[3] || "0", 10)) : 0;
+}
+const fmtUtc = (min) => `UTC${min < 0 ? "−" : "+"}${Math.floor(Math.abs(min) / 60)}${Math.abs(min) % 60 ? ":" + String(Math.abs(min) % 60).padStart(2, "0") : ""}`;
+const fmtGap = (min) => {
+  const h = Math.floor(Math.abs(min) / 60), m = Math.abs(min) % 60;
+  return `${h} hour${h === 1 ? "" : "s"}${m ? ` ${m} minutes` : ""}`;
+};
+function gapSentence(a, b, diff) {
+  if (diff === 0) return `${b} and ${a} show the same time`;
+  return `${diff > 0 ? b : a} is ${fmtGap(diff)} ahead of ${diff > 0 ? a : b}`;
+}
+function seasonNote(cityA, cityB, now = new Date()) {
+  const y = now.getUTCFullYear();
+  const jan = new Date(Date.UTC(y, 0, 15)), jul = new Date(Date.UTC(y, 6, 15));
+  const gap = (d) => offsetAt(cityB.timezone, d) - offsetAt(cityA.timezone, d);
+  const nowA = offsetAt(cityA.timezone, now), nowB = offsetAt(cityB.timezone, now);
+  const nowGap = nowB - nowA;
+  const dateStr = now.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  let text = `Times below are for ${dateStr}, with ${cityA.name} on ${fmtUtc(nowA)} and ${cityB.name} on ${fmtUtc(nowB)}, so ${gapSentence(cityA.name, cityB.name, nowGap)}.`;
+  const other = [gap(jan), gap(jul)].find(g => g !== nowGap);
+  if (other !== undefined) {
+    text += ` When the clocks change for daylight saving time, ${gapSentence(cityA.name, cityB.name, other)}, so every time in the table moves by ${fmtGap(Math.abs(other - nowGap))}.`;
+  }
+  return text;
+}
+
 // ─── 24-Hour Conversion Table ──────────────────────────────────────────────────
 function FullDayConversionTable({ cityA, cityB }) {
   const hours = Array.from({ length: 24 }, (_, i) => i);
   const fromOffset = getTimezoneOffsetMinutes(cityA.timezone);
   const toOffset = getTimezoneOffsetMinutes(cityB.timezone);
+  const note = seasonNote(cityA, cityB);
 
   return (
     <section className="mb-8 bg-surface  rounded-xl border border-line text-ink p-6" data-testid="24-hour-table">
@@ -149,6 +184,7 @@ function FullDayConversionTable({ cityA, cityB }) {
         <Clock className="w-5 h-5 text-pine" />
         24-Hour Conversion Table: {cityA.name} to {cityB.name}
       </h2>
+      <p className="text-sm text-quiet leading-relaxed mb-4" data-testid="table-season-note" suppressHydrationWarning>{note}</p>
       <div className="overflow-x-auto">
         <table className="w-full text-sm text-left text-quiet">
           <thead className="text-xs text-zinc-400 uppercase bg-surface border-b border-line">
@@ -201,7 +237,7 @@ export default function CityPairPage() {
 
   if (!cityA || !cityB || !pairData) return <Navigate to="/time-zone-converter" replace />;
   const title = `${cityA.name} to ${cityB.name} Time`;
-  const h1 = `${cityA.name} to ${cityB.name} Time Converter: Live World Clock`;
+  const h1 = `${cityA.name} to ${cityB.name} Time Converter and Live Clock`;
 
   const relatedPairs = getRelatedCityPairs(normalizedPair, 6)
     .map(slug => ({ slug, pair: getCityPair(slug) }))
@@ -239,8 +275,8 @@ export default function CityPairPage() {
           </div>
 
           <p className="text-quiet text-lg leading-relaxed max-w-2xl">
-            Live local time for {cityA.name} and {cityB.name} — updated every second.
-            Find the best meeting window and understand the {cityA.abbr} to {cityB.abbr} time difference instantly.
+            Live local time in {cityA.name} and {cityB.name}, updated every second.
+            See the {cityA.abbr} to {cityB.abbr} time difference and the best hours to meet.
           </p>
         </header>
 
@@ -279,16 +315,16 @@ export default function CityPairPage() {
           </h2>
           <div className="space-y-3 text-quiet text-sm leading-relaxed">
             <p>
-              The {cityA.abbr} to {cityB.abbr} corridor is one of the most navigated in global remote work. With {cityA.name} serving as {cityA.role} and {cityB.name} as {cityB.role}, this pairing spans real geographic, cultural, and scheduling challenges that benefit from deliberate team habits.
+              {cityA.name} is {cityA.role}, and {cityB.name} is {cityB.role}, so plenty of teams work across both. A few habits make it much easier.
             </p>
             <p>
-              <strong className="text-quiet">For synchronous collaboration:</strong> Use the time converter above to identify the exact window where both cities fall within their standard 9 AM–5 PM workday. Schedule recurring standups at a fixed local time each week — and always double-check ahead of Daylight Saving Time switches, which can silently shift the gap by an hour on one side without the other team noticing.
+              <strong className="text-quiet">For synchronous collaboration:</strong> Use the converter above to find the hours when both cities are between 9 AM and 5 PM. Keep recurring meetings at a fixed local time, and check them in the weeks around daylight saving changes, when the gap can move by an hour for one side only.
             </p>
             <p>
-              <strong className="text-quiet">For asynchronous workflows:</strong> Leave detailed written updates at the close of your workday so the other city can action them at the start of theirs. Tools like Loom (async video), Notion or Confluence (shared documentation), and Linear or Jira (project tracking) are the backbone of effective async work across the {cityA.name}–{cityB.name} corridor. The more context you provide in each async message, the fewer back-and-forth roundtrips you create.
+              <strong className="text-quiet">For asynchronous workflows:</strong> End your day with a written update the other city can act on when they start. Short recorded videos (Loom), shared docs (Notion, Confluence) and a task tracker (Linear, Jira) cover most of what a call would. Put enough context in each message that nobody has to wait a day to ask a follow-up question.
             </p>
             <p>
-              <strong className="text-quiet">On meeting fairness:</strong> When the overlap window is small or inconvenient for one side, rotate who takes the off-hours call. A schedule that permanently assigns early mornings to one team or late evenings to another creates invisible resentment. Document the rotation explicitly and review it quarterly. Teams that share the inconvenience equitably maintain stronger collaboration and lower turnover.
+              <strong className="text-quiet">On meeting fairness:</strong> If the overlap is small, take turns with the early or late slot. When one team always gets the 7 AM call, people notice, even if nobody says so. Write the rotation down and look at it again every few months.
             </p>
           </div>
         </section>
@@ -300,7 +336,7 @@ export default function CityPairPage() {
               ⚠️ Daylight Saving Time Note
             </h2>
             <p className="text-amber-800 text-sm leading-relaxed">
-              <strong>{DSTcities}</strong> observe{DSTcities.includes(" and ") ? "" : "s"} Daylight Saving Time, which means the time gap between {cityA.name} and {cityB.name} shifts by 1 hour seasonally. Always verify with the live clocks above — especially around the spring and fall DST switch dates.
+              <strong>{DSTcities}</strong> observe{DSTcities.includes(" and ") ? "" : "s"} Daylight Saving Time, which means the time gap between {cityA.name} and {cityB.name} shifts by 1 hour seasonally. Check the live clocks above, especially in March, April, October and November.
             </p>
           </section>
         )}

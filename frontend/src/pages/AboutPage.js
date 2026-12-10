@@ -46,7 +46,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {[
               { icon: Clock, color: "blue", title: "Time Zone Converter", desc: "See live local clocks for 85+ cities worldwide. Compare time zones side by side and identify who is in the office right now.", link: "/time-zone-converter" },
-              { icon: TrendingUp, color: "emerald", title: "Currency Converter", desc: "Get live exchange rates for 160+ currencies worldwide — from USD, EUR, GBP, and JPY to INR, PKR, AED, NGN, and beyond.", link: "/currency-converter" },
+              { icon: TrendingUp, color: "emerald", title: "Currency Converter", desc: "Get live exchange rates for 160+ currencies worldwide, from USD, EUR, GBP and JPY to INR, PKR, AED and NGN.", link: "/currency-converter" },
               { icon: Users, color: "orange", title: "Meeting Planner", desc: "Automatically find the business-hour overlap between up to 5 cities. Get the best meeting time displayed in every city's local time.", link: "/meeting-planner" },
             ].map(({ icon: Icon, color, title, desc, link }) => {
               const styles = {

@@ -161,6 +161,8 @@ function App() {
               <Route path="/data-sources" element={<DataSourcesPage />} />
               <Route path="/freelancer-rate-converter" element={<FreelancerRateConverterPage />} />
               <Route path="/freelancer-rate-calculator" element={<Navigate to="/freelancer-rate-converter" replace />} />
+              <Route path="/global-meeting-planner-for-remote-teams" element={<Navigate to="/meeting-planner" replace />} />
+              <Route path="/us-india-meeting-time" element={<Navigate to="/meeting-overlap/us-india" replace />} />
               <Route path="/team/:slug" element={<TeamWorkspacePage />} />
               <Route path="/invoice" element={<InvoicePage />} />
               <Route path="/stripe-checkout" element={<StripeCheckoutSimulatorPage />} />

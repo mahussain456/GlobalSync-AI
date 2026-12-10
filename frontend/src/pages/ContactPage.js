@@ -46,12 +46,12 @@ export default function ContactPage() {
             Have a question, a correction or an idea? I read every message myself and usually reply within two business days.
           </p>
           <div className="bg-surface border border-line rounded-2xl p-5 text-sm text-quiet space-y-3">
-            <h2 className="font-bold text-ink text-base">What You Can Contact Us About:</h2>
+            <h2 className="font-bold text-ink text-base">What to get in touch about</h2>
             <ul className="list-disc list-inside space-y-1.5 ml-1">
-              <li><strong className="text-pine">Bug Reports:</strong> Report website glitches, calculator logic errors, rendering bugs, or responsive display anomalies across any mobile or desktop browser.</li>
-              <li><strong className="text-pine">Data & Timezone Corrections:</strong> Flag incorrect time offsets, unexpected daylight saving adjustments, or currency exchange rate provider delays.</li>
-              <li><strong className="text-pine">Feature Suggestions:</strong> Recommend new city pairs, additional currency additions, custom team workspace features, or workflow improvements.</li>
-              <li><strong className="text-pine">Partnerships & Press Inquiries:</strong> Pitch content syndication ideas, advertising sponsorships, media interviews, or developer integration tools.</li>
+              <li><strong className="text-pine">Bug reports:</strong> A wrong calculation, a broken page, or something that looks off on your phone or browser.</li>
+              <li><strong className="text-pine">Data corrections:</strong> A time difference, daylight saving date or exchange rate that looks wrong.</li>
+              <li><strong className="text-pine">Feature ideas:</strong> City pairs, currencies or tools you would like to see.</li>
+              <li><strong className="text-pine">Press and partnerships:</strong> Interviews, sponsorships or integrations.</li>
             </ul>
             <p className="text-xs text-quiet pt-3 border-t border-line leading-relaxed">
               <strong>Response time:</strong> bug reports and data corrections get a reply within <strong>2 business days</strong>. A confirmed calculation error is fixed before anything else.

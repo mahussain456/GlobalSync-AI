@@ -51,7 +51,7 @@ What is already good: prerendered HTML (Google sees real text without running Ja
 - `/compare/timeanddate-alternative` to `/guides/timeanddate-alternatives-2026`
 - `/compare/best-time-zone-converter-remote-teams` to `/guides/best-timezone-tools-remote-teams-2026`
 
-All internal links now point at the page that stays. The sitemap drops from 81 to 76 URLs.
+All internal links now point at the page that stays. The five merged URLs leave the sitemap. After this branch was merged with the December 9 updates on main (40 time zone pages, 11 currency pairs and London to Bali added there), the sitemap holds 128 URLs.
 
 **Corridor pages** (`/meeting-overlap/us-india` and 7 others): the main heading now targets "X and Y Time Difference and Working Hours Overlap". Each page opens with a live sentence such as "India is currently 10 hours 30 minutes ahead of New York." It is calculated in the browser, so it never goes stale. A new first FAQ answers the time difference question directly.
 

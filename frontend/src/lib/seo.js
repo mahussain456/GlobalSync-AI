@@ -420,8 +420,8 @@ export const getCityPairSEO = ({ cityA, cityB, pair, pairData }) => {
   const title = `${cityA.name} to ${cityB.name} Time Converter`;
   const desc = `Convert ${cityA.name} time to ${cityB.name} time instantly. Live current time, hour-by-hour comparison, and meeting-overlap finder.`;
   return {
-    rawTitle: `${cityA.name} to ${cityB.name} Time | ${BRAND}`,
-    description: desc,
+    rawTitle: pairData?.seoTitle || `${cityA.name} to ${cityB.name} Time | ${BRAND}`,
+    description: pairData?.seoDescription || desc,
     canonical: `/time/${pair}`,
     keywords: `${cityA.name} to ${cityB.name} time, ${cityA.abbr} to ${cityB.abbr}, time difference ${cityA.name} ${cityB.name}, ${cityA.name} time now, ${cityB.name} time now, meeting overlap ${cityA.name} ${cityB.name}`,
     ogType: "website",
@@ -460,9 +460,9 @@ export const getCurrencyPairSEO = ({ fromMeta, toMeta, pair, pairData, rateSnaps
   const title = `${fromMeta.code} to ${toMeta.code} Live Exchange Rates | ${BRAND}`;
   const desc = (fromMeta.code === "USD" && toMeta.code === "PHP")
     ? `Convert USD to PHP live with GlobalSync AI. Get real-time exchange rates for 160+ currencies. Free and no signup required.`
-    : `Convert ${fromMeta.code} to ${toMeta.code} live with GlobalSync AI. Get real-time exchange rates across 160+ currencies. Free, fast, and no account signup required.`;
+    : (pairData?.seoDescription || `Convert ${fromMeta.code} to ${toMeta.code} (${fromMeta.name} to ${toMeta.name}) at the live mid-market rate. See today's rate, a 30-day trend and real costs. Free, no signup.`);
   return {
-    rawTitle: title,
+    rawTitle: pairData?.seoTitle || title,
     description: desc,
     canonical: `/currency/${pair}`,
     keywords: `${fromMeta.code} to ${toMeta.code}, ${fromMeta.name} to ${toMeta.name}, live exchange rate, ${fromMeta.code} ${toMeta.code} converter, ${fromMeta.code} rate today, real-time currency converter`,

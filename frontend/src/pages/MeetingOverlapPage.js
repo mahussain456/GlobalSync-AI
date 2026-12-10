@@ -73,11 +73,12 @@ function FAQItem({ question, answer }) {
           ? <ChevronUp className="w-4 h-4 flex-shrink-0 mt-0.5 text-pine" />
           : <ChevronDown className="w-4 h-4 flex-shrink-0 mt-0.5 text-quiet" />}
       </button>
-      {open && (
-        <div className="pb-4 text-quiet text-sm leading-relaxed">
-          {answer}
-        </div>
-      )}
+      {/* Always in the HTML (hidden until opened) so the prerendered page and the
+          FAQPage schema carry the same answers. Rendering it only when open left
+          the static HTML with questions and no answers. */}
+      <div className="pb-4 text-quiet text-sm leading-relaxed" hidden={!open}>
+        {answer}
+      </div>
     </div>
   );
 }
@@ -127,7 +128,7 @@ export default function MeetingOverlapPage() {
     },
     {
       question: `How do we manage team meetings when there is little to no business hours overlap?`,
-      answer: `${fairnessAdvice} Implementing an async-first operating system with recorded video loom updates or written status check-ins reduces meeting fatigue.`
+      answer: `${fairnessAdvice} Short recorded videos and written end-of-day updates can replace most of the calls you would otherwise need.`
     },
     {
       question: `How do Daylight Saving Time transitions affect ${regionA} and ${regionB}?`,
@@ -253,7 +254,9 @@ export default function MeetingOverlapPage() {
                           ? "✅ Shared Business Hours"
                           : isBizA
                           ? `Workday in ${regionA} (${hourB < 9 ? "Off-hours / Sleep in " + regionB : "Evening in " + regionB})`
-                          : `Workday in ${regionB}`}
+                          : isBizB
+                          ? `Workday in ${regionB} (${hourA < 9 ? "Early morning in " + regionA : "Evening in " + regionA})`
+                          : `Outside working hours in both`}
                       </td>
                     </tr>
                   );
@@ -274,7 +277,7 @@ export default function MeetingOverlapPage() {
           </p>
           <div className="bg-amber-900/10 border border-amber-700/20 rounded-xl p-4 text-xs text-quiet space-y-1">
             <strong className="text-amber-800 block mb-1">Async Handoff Best Practice:</strong>
-            When live overlap is shorter than 2 hours, establish written end-of-day handoff logs (e.g. key decisions, blockers, and next actions) so the opposite team can pick up work seamlessly.
+            When live overlap is shorter than 2 hours, end each day with a short written handoff (decisions made, what is blocked, what is next) so the other team can pick up the work without waiting for a reply.
           </div>
         </section>
 

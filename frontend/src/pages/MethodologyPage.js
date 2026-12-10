@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Clock, DollarSign, Cpu, RefreshCw, AlertTriangle, Binary, Shield } from "lucide-react";
+import { Clock, DollarSign, Cpu, RefreshCw, AlertTriangle, Binary } from "lucide-react";
 import SEOHead from "@/components/SEOHead";
 import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
@@ -70,7 +70,7 @@ export default function MethodologyPage() {
         <div className="mb-12 bg-surface  rounded-xl border border-line p-6">
           <h2 className="font-heading text-base font-bold text-ink mb-4">Data Sources and Methodology Overview</h2>
           <div className="space-y-3">
-            <InfoCard label="Time Zones" value="IANA Time Zone Database (TZDB) — the global standard used by all major operating systems" />
+            <InfoCard label="Time Zones" value="IANA Time Zone Database (TZDB), the standard used by all major operating systems" />
             <InfoCard label="Exchange Rates" value="Live market rates, refreshed every minute and cross-checked against ExchangeRate-API" />
             <InfoCard label="AI" value="Anthropic Claude Haiku 4.5, only to read plain-English questions in the workspace. It never calculates or writes answers." />
             <InfoCard label="Rate Updates" value="Currency rates: real-time on every query. Time zone rules: on every IANA TZDB release." />
@@ -83,10 +83,10 @@ export default function MethodologyPage() {
             <strong className="text-ink">IANA Time Zone Database</strong> (also called the Olson database or tzdata), the globally authoritative source for time zone and daylight saving time rules. It is maintained by a team of volunteer experts and is used by virtually every operating system, programming language, and device worldwide.
           </p>
           <p>
-            The IANA TZDB is updated multiple times per year — often just weeks before a DST transition — to reflect decisions by governments that change their clock rules. GlobalSync AI updates its time zone logic whenever a new TZDB version is released.
+            The IANA TZDB is updated several times a year, sometimes only weeks before a DST change, to reflect decisions by governments that change their clock rules. GlobalSync AI updates its time zone logic whenever a new TZDB version is released.
           </p>
           <p>
-            <strong className="text-ink">Daylight Saving Time (DST):</strong> Our converters account for DST rules for all cities that observe them. Because DST dates vary by country and change year to year, we display DST status on relevant city-pair pages to help users understand seasonal gaps. Users should always verify with a live tool — including ours — rather than relying on memorized offsets.
+            <strong className="text-ink">Daylight Saving Time (DST):</strong> Our converters account for DST rules for all cities that observe them. Because DST dates vary by country and change year to year, we display DST status on relevant city-pair pages to help users understand seasonal gaps. Check a live tool, ours or another, rather than relying on offsets you remember.
           </p>
           <p>
             <strong className="text-ink">What we don't cover:</strong> Real-time DST announcements made by governments after our last TZDB update. In rare cases where a government changes its DST rules with very short notice (which does happen), our data may lag until the next TZDB release.
@@ -99,7 +99,7 @@ export default function MethodologyPage() {
             <strong className="text-ink">ExchangeRate-API</strong> daily reference rates. They are not executable transfer quotes.
           </p>
           <p>
-            <strong className="text-ink">Rate type:</strong> We display the <em>mid-market rate</em> — the midpoint between the buy and sell rates used in interbank trading. This is the most accurate benchmark for the true value of a currency pair. It is not the rate you will receive from a bank, payment app, or money transfer service, which will apply their own margin on top.
+            <strong className="text-ink">Rate type:</strong> We display the <em>mid-market rate</em>, the midpoint between the buy and sell rates used in interbank trading. This is the most accurate benchmark for the true value of a currency pair. It is not the rate you will receive from a bank, payment app, or money transfer service, which will apply their own margin on top.
           </p>
           <p>
             <strong className="text-ink">Update frequency:</strong> Rates refresh every minute while a page is open, and each result shows the time it was taken. A live quote is only used if it is within 3% of the daily ExchangeRate-API reference. Otherwise the reference rate is shown, labeled with its own date. If both feeds are down, a dated build snapshot is shown and labeled cached. None of these are executable transfer quotes.
@@ -147,30 +147,18 @@ export default function MethodologyPage() {
           </p>
         </Section>
 
-        <Section icon={Binary} color="blue" title="Decimal Precision, Rounding Rules, and System Reliability">
+        <Section icon={Binary} color="blue" title="Rounding and Time Zone Math">
           <p>
-            To prevent compounding arithmetic errors during complex multi-currency conversions, all monetary calculations are processed using double-precision floating-point numbers before formatting for visual presentation. Standard currency values are rounded to exactly four decimal places in our backend feeds and truncated to two decimal places in the user interface for standard operations.
+            Amounts are calculated at full precision and rounded only when they are displayed.
           </p>
           <p>
-            Time zone math operates on absolute minute-level offsets (e.g., UTC+3:30 for Iran Standard Time) rather than simple decimal hours, preventing errors when coordinating meetings. System health is audited every minute to ensure timezone mapping synchrony.
-          </p>
-          <p>
-            Our core processing pipelines are designed with extensive retry mechanics, failing over automatically to backup institutional servers if primary API gateways face transient connectivity dropouts. This redundancy guarantees high availability, ensuring that teams rely on active clocks even during high-traffic intervals.
-          </p>
-        </Section>
-
-        <Section icon={Shield} color="emerald" title="AI Integration & Large Language Model Parameter Safeguards">
-          <p>
-            GlobalSync AI incorporates state-of-the-art large language models to resolve user questions phrased in casual, conversational dialogue. To secure absolute mathematical consistency, all natural-language prompts are parsed, and numerical values are sent through our dedicated logic APIs. The AI is restricted from performing complex timezone offset arithmetic or currency multiplication inside its own neural parameters.
-          </p>
-          <p>
-            Instead, the model acts as an intelligent translator, identifying the user's intent (e.g., "Schedule a meeting with Karachi"), querying our backend servers for standard UTC offsets and exchange index ratios, and inserting the exact real-time values back into the final conversational response. This keeps responses accurate and prevents hallucination.
+            Time zone math works in minutes rather than whole hours, so zones with half-hour and 45-minute offsets, such as India (UTC+5:30), Iran (UTC+3:30) and Nepal (UTC+5:45), convert correctly.
           </p>
         </Section>
 
         <Section icon={RefreshCw} color="orange" title="Update Frequency Summary">
           <div className="space-y-3">
-            <InfoCard label="Currency rates" value="Real-time — fetched live on every converter page load or AI query" />
+            <InfoCard label="Currency rates" value="Live, refreshed every minute while a page is open" />
             <InfoCard label="Time zone rules" value="Updated on each IANA TZDB release, typically 3–6 times per year" />
             <InfoCard label="7-day rate trend" value="Historical rate data refreshed daily from ECB reference data" />
             <InfoCard label="AI model" value="Anthropic Claude; model version updated periodically as newer versions become available" />

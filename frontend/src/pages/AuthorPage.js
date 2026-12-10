@@ -88,7 +88,7 @@ export default function AuthorPage() {
             The question box in the workspace uses AI only to work out what you are asking. The answer itself is calculated by the tools, not written by the AI.
           </p>
           <p>
-            Every guide follows the same rules for sources, live data and corrections. You can read them on the <Link to="/editorial-policy" className="text-pine hover:underline">Editorial Policy</Link> page, discover our brand background on the <Link to="/about" className="text-pine hover:underline">About Us</Link> page, or submit feedback and bug reports directly via our <Link to="/contact" className="text-pine hover:underline">Contact Page</Link>.
+            How the guides are researched and corrected is explained on the <Link to="/editorial-policy" className="text-pine hover:underline">Editorial Policy</Link> page. You can read more about the project on the <Link to="/about" className="text-pine hover:underline">About</Link> page, or send corrections and bug reports through the <Link to="/contact" className="text-pine hover:underline">Contact page</Link>.
           </p>
         </div>
 
