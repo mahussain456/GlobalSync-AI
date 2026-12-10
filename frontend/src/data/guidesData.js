@@ -253,7 +253,7 @@ export const GUIDES = [
 
       { type: "h2", text: "Copy this invite" },
       { type: "pre", text: "Weekly sync · {day}\nNew York ({abbr:America/New_York}): 8:00 AM · India (IST): {t:America/New_York@08:00>Asia/Kolkata}\nDuration: 30 min" },
-      { type: "p", text: "The [Meeting Planner](/meeting-planner) writes this for any cities and downloads a calendar file, so the event shows the right time in everyone's calendar. For a quick check without planning, the [US to India meeting overlap page](/meeting-overlap/us-india) and the [Time Zone Converter](/time-zone-converter) do it in one step." },
+      { type: "p", text: "The [Meeting Planner](/meeting-planner) writes this for any cities and downloads a calendar file, so the event shows the right time in everyone's calendar. For a quick check without planning, the [US and India time difference page](/meeting-overlap/us-india) and the [Time Zone Converter](/time-zone-converter) do it in one step." },
     ],
     faqs: [
       { q: "What is the best time for a meeting between EST and IST?", a: "8:00 AM New York time is usually best: early for the US side and the end of the working day in India ({t:America/New_York@08:00>Asia/Kolkata} IST this week). There's no time when both sides are inside a 9-to-5 day, so someone always stretches. The [Meeting Planner](/meeting-planner) shows the options for your exact cities." },
@@ -978,7 +978,7 @@ const P = {
   overlapUsEurope: { to: "/meeting-overlap/us-europe", label: "US to Europe meeting overlap" },
   overlapEuropeAsia: { to: "/meeting-overlap/europe-asia", label: "Europe to Asia meeting overlap" },
   overlapHub: { to: "/meeting-overlap", label: "All meeting overlap guides" },
-  remotePlanner: { to: "/global-meeting-planner-for-remote-teams", label: "Global meeting planner for remote teams" },
+  remotePlanner: { to: "/meeting-planner", label: "Meeting Planner: hours that work for everyone" },
   rateHub: { to: "/freelance-rate", label: "All freelance rate calculators" },
   rateUsdInr: { to: "/freelance-rate/usd-to-inr", label: "USD to INR freelance rate" },
   rateUsdPkr: { to: "/freelance-rate/usd-to-pkr", label: "USD to PKR freelance rate" },

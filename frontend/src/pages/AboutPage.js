@@ -31,13 +31,13 @@ export default function AboutPage() {
         <section className="mb-10 bg-surface  rounded-xl border border-line p-7">
           <h2 className="font-heading text-2xl font-bold text-ink mb-4">The Story Behind GlobalSync AI</h2>
           <p className="text-quiet leading-relaxed mb-4">
-            Hi, I'm Ahmed Hussain. A few years ago, I was managing a completely distributed engineering team spread across New York, London, and Tokyo. I cannot tell you how many times I accidentally scheduled a critical client call when it was 2 AM for one of our lead developers, or how much money I lost on freelance invoices because I didn't understand the hidden bank fees in currency conversions.
+            Hi, I'm Ahmed Hussain. I build and run GlobalSync AI. The site answers the small questions that come up every day when you work with people in other countries: what time it is for them, when you are both at work, and what an invoice is worth in another currency.
           </p>
           <p className="text-quiet leading-relaxed mb-4">
-            I got tired of having 14 browser tabs open just to figure out what time it was, so I built GlobalSync AI. It puts the time zone, meeting and currency tools I kept reaching for in one place. You can also skip the dropdowns and type a question in plain English, like <em>"Best meeting time for London, Dubai, and Mumbai"</em> or <em>"Convert 500 dollars to euros."</em>
+            The answers come from live data, not from tables typed in by hand. Times use the IANA time zone database in your browser. Exchange rates come from a live mid-market feed that refreshes every minute and is checked against a daily reference rate. In the workspace you can also type a question in plain English, like <em>"Best meeting time for London, Dubai, and Mumbai"</em>. AI only works out what you asked; the tools do the calculating.
           </p>
           <p className="text-quiet leading-relaxed">
-            It's free, with no signup required for the core tools. I want it to save people the small, repeated hassles that come with working across countries.
+            The core tools are free and need no account. Invoice PDFs are limited to three a month in each browser. Analytics load only if you accept cookies.
           </p>
         </section>
 
@@ -98,9 +98,9 @@ export default function AboutPage() {
               </div>
               <div>
                 <h3 className="font-semibold text-ink">Ahmed Hussain</h3>
-                <div className="text-sm text-pine mb-2">Founder & Developer</div>
+                <div className="text-sm text-pine mb-2">Founder</div>
                 <p className="text-sm text-quiet leading-relaxed mb-2">
-                  I'm a developer who got tired of doing time zone math in my head while managing teams in different countries. I built GlobalSync AI for my own scheduling problems and opened it up for anyone to use.
+                  I build the tools and publish the guides. Every time and rate in them comes from live data, and corrections sent through the contact page reach me directly.
                 </p>
                 <div className="flex gap-3 mt-2">
                   <a href="https://x.com/GlobalSyncAI" target="_blank" rel="noopener noreferrer me" className="text-sm text-pine hover:underline">X (Twitter)</a>
@@ -112,10 +112,10 @@ export default function AboutPage() {
                 GC
               </div>
               <div>
-                <h3 className="font-semibold text-ink">Global Contributors</h3>
-                <div className="text-sm text-pine mb-2">The Remote Community</div>
+                <h3 className="font-semibold text-ink">Your corrections</h3>
+                <div className="text-sm text-pine mb-2">Feedback from people who use the tools</div>
                 <p className="text-sm text-quiet leading-relaxed">
-                  A lot of what's here came from feedback by freelancers, remote workers and distributed teams who use it. If something is missing or wrong, tell me.
+                  If a time, a rate or a line in a guide looks wrong, tell me through the contact page. Confirmed errors are fixed and the page is updated.
                 </p>
               </div>
             </div>

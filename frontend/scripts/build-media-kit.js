@@ -13,7 +13,7 @@ fs.mkdirSync(OUT, { recursive: true });
 const BRAND = {
   company: "GlobalSync AI is a free, no-signup set of browser tools for people who work across borders: a time zone converter covering 85+ cities, a meeting planner that finds a time inside everyone's working hours for up to five cities, a currency converter with live rates for 160+ currencies, a freelance rate calculator, an invoice builder that exports PDFs, and a free desktop world clock for Windows and Mac. It was founded in 2026 and is built and run by Ahmed Hussain.",
   // Same text as the published author page (src/pages/AuthorPage.js). Keep them in sync.
-  founderBio: "Ahmed Hussain is the founder of GlobalSync AI. With over a decade of experience in software engineering and managing distributed international teams, he designs free, data-driven tools that resolve the daily friction of working across multiple time zones and currencies.",
+  founderBio: "Ahmed Hussain is the founder of GlobalSync AI. He builds the site's time zone, meeting, currency and invoice tools and publishes its guides for freelancers and remote teams who work across borders.",
   colors: [
     ["Forest", "#0E2A1F", "Primary text, dark panels"],
     ["Pine", "#1B4D3E", "Buttons, links, accents"],

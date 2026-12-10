@@ -22,7 +22,7 @@ const TOOLS = [
     facts: [["11", "currencies"], ["3", "billing types"], ["12", "rate corridor guides"], ["Free", "no signup needed"]] },
   { key: "inv", tab: "Invoice", word: "Invoice", Card: StageInvoice, href: "/invoice", cta: "Open the invoice builder",
     line: "A clean PDF invoice in your currency, with a reference line in your client's currency so nobody has to ask.",
-    facts: [["160+", "currencies on an invoice"], ["1", "PDF, ready to send"], ["3", "free a month"], ["Free", "no account needed"]] },
+    facts: [["11", "invoice currencies"], ["1", "PDF, ready to send"], ["3", "free a month"], ["0", "account needed"]] },
 ];
 const AUTOPLAY_MS = 7000;
 

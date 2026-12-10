@@ -10,7 +10,7 @@ const AUTHORS = {
   "ahmed-hussain": {
     name: "Ahmed Hussain",
     role: "Founder",
-    bio: "Ahmed Hussain is the founder of GlobalSync AI. With over a decade of experience in software engineering and managing distributed international teams, he builds free tools for people who work across time zones and currencies.",
+    bio: "Ahmed Hussain is the founder of GlobalSync AI. He builds the site's time zone, meeting, currency and invoice tools and publishes its guides for freelancers and remote teams who work across borders.",
     avatar: "AH"
   }
 };
@@ -74,18 +74,18 @@ export default function AuthorPage() {
         <div className="bg-surface  rounded-xl border border-line p-8 md:p-10 text-quiet text-sm leading-relaxed mb-12 space-y-6">
           <h2 className="font-heading text-2xl font-bold text-pine">Why I Built GlobalSync AI</h2>
           <p>
-            Running teams split across North America, Europe and South Asia taught me how much time goes into time zone math. Missed meetings, invites set in the wrong zone and late-night calls were a weekly thing. I built GlobalSync AI so a distributed team can find a time and move on in a few seconds.
+            Working with people in other countries means doing the same small sums all day: what time it is for them, whether you are both at work, and what a payment is worth after conversion. I built GlobalSync AI so those answers sit in one place and stay current.
           </p>
           <p>
-            Working as a contractor, I also saw how hard it is to price work for clients abroad. Bank margins, transfer fees and self-employment costs all eat into the number on the invoice. The rate and invoice tools here use the mid-market rate and show those costs plainly.
+            Freelancers also have to price work across currencies, and bank margins and transfer fees make the real number hard to see. The rate calculators and the invoice builder show the mid-market rate and say clearly that fees come on top.
           </p>
 
-          <h2 className="font-heading text-2xl font-bold text-pine pt-4">My Background & Expertise</h2>
+          <h2 className="font-heading text-2xl font-bold text-pine pt-4">How I check the numbers</h2>
           <p>
-            The time zone tools use the IANA Time Zone Database, the same data your operating system uses, and exchange rates come from live market feeds checked against a daily reference rate.
+            Times come from the IANA time zone database built into your browser. Exchange rates come from a live mid-market feed that refreshes every minute and is checked against a daily reference rate. If the two disagree by more than 3%, the reference rate is shown instead. Guides use live values for every time and rate, so they never show a stale figure.
           </p>
           <p>
-            The AI question box only works out which tool you meant and what you typed into it. The answer is always calculated by the tool itself, never written by the AI.
+            The question box in the workspace uses AI only to work out what you are asking. The answer itself is calculated by the tools, not written by the AI.
           </p>
           <p>
             How the guides are researched and corrected is explained on the <Link to="/editorial-policy" className="text-pine hover:underline">Editorial Policy</Link> page. You can read more about the project on the <Link to="/about" className="text-pine hover:underline">About</Link> page, or send corrections and bug reports through the <Link to="/contact" className="text-pine hover:underline">Contact page</Link>.

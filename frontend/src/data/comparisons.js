@@ -117,6 +117,13 @@ export const COMPARISONS = [
   }
 ];
 
+/** Comparison pages merged into the longer guide on the same topic. Mirrored as 301s in vercel.json. */
+export const MERGED_COMPARISONS = {
+  'world-time-buddy-alternative': { to: '/guides/worldtimebuddy-alternative-remote-teams', label: 'World Time Buddy alternatives for remote teams' },
+  'timeanddate-alternative': { to: '/guides/timeanddate-alternatives-2026', label: 'timeanddate.com alternatives for remote work' },
+  'best-time-zone-converter-remote-teams': { to: '/guides/best-timezone-tools-remote-teams-2026', label: 'The best time zone tools for remote teams' },
+};
+
 export function getComparison(slug) {
   const base = COMPARISONS.find(c => c.slug === slug);
   if (!base) return null;

@@ -10,7 +10,33 @@ import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
 import { toast } from "sonner";
 import { fireAnalyticsEvent, markToolUsed } from "@/lib/analytics";
-import { ToolHero } from "@/components/tool/ToolPage";
+import { ToolHero, ToolSection, ToolFaq, RelatedTools, LinkList } from "@/components/tool/ToolPage";
+import { getInvoiceSEO } from "@/lib/seo";
+
+// Every statement below is checked against this page's own code: billing types,
+// the 11 currencies in POPULAR_CURRENCIES, the 3-a-month browser limit, the
+// "Powered by" line on free PDFs, and the shared live rate feed.
+const INVOICE_HOW = [
+  ["Add your details and your client's", "Your name or business, your client, and a short line about the work. There is no account to create."],
+  ["Choose how you bill", "Hourly, monthly or per project. The builder multiplies quantity by rate and shows the amount due."],
+  ["Pick the invoice currency and a second currency", "When they differ, the invoice adds a reference line in the second currency at the live mid-market rate, marked as before fees, so nobody has to look the rate up."],
+  ["Download the PDF or send it", "The PDF is built in your browser. If you press Send, our mail service emails it to the address you enter."],
+];
+
+const INVOICE_FAQ = [
+  { q: "Is this invoice generator really free?", a: "Yes. You can make three invoice PDFs a month in each browser with no account and no payment. Free PDFs carry a small Powered by GlobalSync AI line at the bottom." },
+  { q: "Do I need to sign up?", a: "No. Open the page, fill it in and download the PDF. Nothing asks for an email address unless you choose to send the invoice by email." },
+  { q: "Which currencies can I invoice in?", a: "USD, EUR, GBP, INR, PKR, PHP, NGN, CAD, AUD, AED and ZAR. To convert an amount into any of 160+ currencies, use the free currency converter." },
+  { q: "Where does the reference exchange rate come from?", a: "From the same live mid-market feed as the currency converter, refreshed every minute and checked against a daily reference rate. Banks and payment apps add their own margin, so the amount that reaches you can be lower." },
+  { q: "Does it add GST or VAT?", a: "No. The builder does not calculate tax. If your invoice needs a tax line or an export declaration, add it to the description and check the rules that apply to you." },
+];
+
+const INVOICE_GUIDES = [
+  { to: "/guides/invoicing-international-clients-currency-guide", label: "Invoicing international clients", desc: "Currency, fees and timing" },
+  { to: "/guides/invoice-us-client-from-pakistan", label: "Invoice a US client from Pakistan", desc: "Guide" },
+  { to: "/guides/freelancer-rates-international-clients-currency", label: "What to charge international clients", desc: "Guide" },
+  { to: "/freelance-rate", label: "Freelance rate calculators", desc: "By currency pair" },
+];
 
 const API = (process.env.REACT_APP_BACKEND_URL && process.env.NODE_ENV !== "production") ? `${process.env.REACT_APP_BACKEND_URL}/api` : "/api";
 
@@ -310,7 +336,7 @@ export default function InvoicePage() {
       doc.setFont("helvetica", "bold");
       doc.setFontSize(8.5);
       doc.setTextColor(200, 169, 106); // gold watermark
-      doc.text("Invoice made with GlobalSync AI, free at globalsync-ai.com", 20, 275);
+      doc.text("Powered by GlobalSync AI. Invoice made free at globalsync-ai.com", 20, 275);
     }
 
     return doc;
@@ -394,12 +420,7 @@ export default function InvoicePage() {
 
   return (
     <div className="min-h-screen bg-paper text-ink relative flex flex-col justify-between">
-      <SEOHead
-        rawTitle="Interactive Invoice Builder | GlobalSync AI"
-        description="Create, preview, and download multi-currency invoices with a clear client amount due. Free clean PDF export."
-        canonical="/invoice"
-        keywords="invoice builder, free invoice generator, multi-currency invoice, create invoice online, professional invoice, tax deduction calculator"
-      />
+      <SEOHead {...getInvoiceSEO({ faqs: INVOICE_FAQ })} />
 
       {/* Luxury Background Map */}
       <div className="hero-luxury-bg absolute top-0 left-0 right-0 h-[600px] pointer-events-none z-0 overflow-hidden">
@@ -419,7 +440,7 @@ export default function InvoicePage() {
       <SiteNav />
 
       <main className="flex-1 w-full">
-      <ToolHero wide title="Invoice Builder" intro="Prepare a clear client invoice with a billing total, a reference line in your client's currency at the live rate, and a downloadable PDF. Three free a month, no account.">
+      <ToolHero wide title="Free Invoice Generator for Freelancers" intro="Prepare a clear client invoice with a billing total, a reference line in your client's currency at the live rate, and a downloadable PDF. Three free a month, no account.">
         {/* Builder Workspace Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
@@ -746,6 +767,27 @@ export default function InvoicePage() {
 
         </div>
       </ToolHero>
+
+      <div className="tool-shell tool-body">
+        <ToolSection id="invoice-how" title="How the invoice generator works">
+          <ol className="tool-steps">
+            {INVOICE_HOW.map(([t, d]) => <li key={t}><strong>{t}</strong><span>{d}</span></li>)}
+          </ol>
+        </ToolSection>
+
+        <ToolSection id="invoice-guides" title="Getting paid by international clients" intro="Plain guides on currency, fees and what to put on the invoice.">
+          <LinkList links={INVOICE_GUIDES} />
+        </ToolSection>
+
+        <ToolFaq faqs={INVOICE_FAQ} id="invoice-faq" />
+
+        <RelatedTools links={[
+          { to: "/currency-converter", label: "Currency converter" },
+          { to: "/freelancer-rate-converter", label: "Freelance rate calculator" },
+          { to: "/meeting-planner", label: "Meeting planner" },
+          { to: "/guides", label: "Guides" },
+        ]} />
+      </div>
       </main>
 
       <SiteFooter />

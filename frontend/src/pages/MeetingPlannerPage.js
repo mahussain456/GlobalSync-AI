@@ -19,7 +19,7 @@ export default function MeetingPlannerPage() {
   return <div className="min-h-screen bg-paper text-ink">
     <SEOHead {...getMeetingPlannerSEO({ faqs: FAQ })} /><SiteNav />
     <main>
-      <ToolHero title="Find a meeting time that works across borders." intro="Choose a date, compare your team's working hours, and take a shared time straight to your calendar.">
+      <ToolHero title="Find a meeting time that works across borders." intro="Choose a date, see where your team's working hours overlap, and take a shared time straight to your calendar.">
         <MeetingPlanner />
       </ToolHero>
       <div className="tool-shell tool-body">

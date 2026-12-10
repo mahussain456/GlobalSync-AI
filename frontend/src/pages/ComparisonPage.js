@@ -5,7 +5,7 @@ import SEOHead from "@/components/SEOHead";
 import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
 import AdBanner from "@/components/AdBanner";
-import { getComparison, COMPARISONS } from "@/data/comparisons";
+import { getComparison, COMPARISONS, MERGED_COMPARISONS } from "@/data/comparisons";
 
 function FAQItem({ question, answer }) {
   const [open, setOpen] = useState(false);
@@ -35,6 +35,7 @@ export default function ComparisonPage() {
   const { slug } = useParams();
   const comparison = getComparison(slug);
 
+  if (MERGED_COMPARISONS[slug]) return <Navigate to={MERGED_COMPARISONS[slug].to} replace />;
   if (!comparison) return <Navigate to="/time-zone-converter" replace />;
   if (comparison.mergedInto) return <Navigate to={comparison.mergedInto} replace />;
 
@@ -46,7 +47,10 @@ export default function ComparisonPage() {
       ? <X className="w-4 h-4 text-quiet mx-auto" aria-label="No" />
       : <span className="text-xs text-quiet">{v}</span>;
 
-  const siblingComparisons = COMPARISONS.filter(c => c.slug !== slug);
+  const siblingComparisons = [
+    ...COMPARISONS.filter(c => c.slug !== slug && !MERGED_COMPARISONS[c.slug]).map(c => ({ to: `/compare/${c.slug}`, label: c.h1 })),
+    ...Object.values(MERGED_COMPARISONS),
+  ];
 
   // Schemas
   const breadcrumbSchema = {
@@ -221,16 +225,16 @@ export default function ComparisonPage() {
         {siblingComparisons.length > 0 && (
           <section className="mb-10">
             <h2 className="font-heading text-lg font-semibold text-ink mb-4">
-              Other Tool Comparisons
+              Related comparisons
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {siblingComparisons.map(c => (
                 <Link
-                  key={c.slug}
-                  to={c.mergedInto || `/compare/${c.slug}`}
+                  key={c.to}
+                  to={c.to}
                   className="flex items-center justify-between bg-surface hover:bg-surface border border-line rounded-xl px-4 py-3.5 text-xs text-ink hover:text-pine transition-all"
                 >
-                  <span className="line-clamp-1">{c.h1}</span>
+                  <span className="line-clamp-1">{c.label}</span>
                   <ArrowRight className="w-3.5 h-3.5 text-pine flex-shrink-0 ml-2" />
                 </Link>
               ))}

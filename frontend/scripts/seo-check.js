@@ -152,8 +152,9 @@ async function checkPage(browser, label, path, checks = {}) {
   const rawDescMatch = rawBody.match(/<meta[^>]*name=["']description["'][^>]*>/i);
   let rawDesc = '';
   if (rawDescMatch) {
-    const contentMatch = rawDescMatch[0].match(/content=["']([^"']+)["']/i);
-    rawDesc = contentMatch ? contentMatch[1].trim() : '';
+    // Match the closing quote to the opening one, so an apostrophe inside the text does not end it.
+    const contentMatch = rawDescMatch[0].match(/content=(["'])(.*?)\1/i);
+    rawDesc = contentMatch ? contentMatch[2].trim() : '';
   }
   if (rawDesc.length > 20) {
     pass(`[Raw] meta description present: "${rawDesc.slice(0, 50)}..."`);
@@ -491,7 +492,6 @@ async function run() {
     await checkPage(browser, 'Homepage', '/', {});
     await checkPage(browser, 'Press Page', '/press', {});
     await checkPage(browser, 'Contact Page', '/contact', {});
-    await checkPage(browser, 'Global Planner', '/global-meeting-planner-for-remote-teams', {});
     await checkPage(browser, 'US & India Overlap', '/meeting-overlap/us-india', {});
 
     // Dashboard (pre-rendered, but noindex, excluded from sitemap)

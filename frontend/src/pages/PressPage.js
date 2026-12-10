@@ -78,8 +78,7 @@ export default function PressPage() {
           </ul>
           <h3 className="font-heading text-lg font-bold text-ink mb-2">Founder bio</h3>
           <p className="text-quiet leading-relaxed">
-            Ahmed Hussain is the founder of GlobalSync AI. With over a decade of experience in software engineering and managing distributed
-            international teams, he builds free tools for people who work across time zones and currencies.
+            Ahmed Hussain is the founder of GlobalSync AI. He builds the site's time zone, meeting, currency and invoice tools and publishes its guides for freelancers and remote teams who work across borders.
           </p>
         </section>
 

@@ -15,17 +15,17 @@ import { getMeetingCorridor, MEETING_CORRIDORS } from "@/data/meetingCorridors";
 const CORRIDOR_LINKS = {
   "us-india": [
     { to: "/guides/best-time-meeting-est-ist", label: "EST to IST meeting time guide" },
-    { to: "/global-meeting-planner-for-remote-teams", label: "Global meeting planner for remote teams" },
+    { to: "/meeting-overlap/us-pakistan", label: "US and Pakistan time difference" },
     { to: "/freelance-rate/usd-to-inr", label: "USD to INR freelance rate" },
   ],
   "uk-india": [
     { to: "/guides/best-meeting-time-uk-india", label: "UK to India meeting time guide" },
-    { to: "/meeting-overlap/us-india", label: "US to India meeting overlap" },
+    { to: "/meeting-overlap/us-india", label: "US and India time difference" },
     { to: "/freelance-rate/gbp-to-inr", label: "GBP to INR freelance rate" },
   ],
   "us-pakistan": [
     { to: "/guides/invoice-us-client-from-pakistan", label: "How to invoice a US client from Pakistan" },
-    { to: "/meeting-overlap/us-india", label: "US to India meeting overlap" },
+    { to: "/meeting-overlap/us-india", label: "US and India time difference" },
     { to: "/freelance-rate/usd-to-pkr", label: "USD to PKR freelance rate" },
   ],
   "us-philippines": [
@@ -56,7 +56,7 @@ const CORRIDOR_LINKS = {
     { to: "/time/dubai-to-mumbai", label: "Dubai to Mumbai time" },
   ],
 };
-import { generate24hTable, computeBusinessOverlap } from "@/lib/timezoneUtils";
+import { generate24hTable, computeBusinessOverlap, getOffsetDiff, formatOffsetDescription } from "@/lib/timezoneUtils";
 import { trueNow } from "@/lib/trueTime";
 
 function FAQItem({ question, answer }) {
@@ -98,6 +98,11 @@ export default function MeetingOverlapPage() {
   const overlap = computeBusinessOverlap(ianaA, ianaB);
   const recommendedWindow = overlap.recommendation;
   const overlapType = overlap.hasOverlap ? overlap.durationStr + " of shared 09:00–17:00 hours" : "No shared 09:00–17:00 hours";
+  // Live time difference between the two anchor cities, recalculated on every render.
+  const short = (r) => r.replace(/\s*\(.*\)\s*$/, "");
+  const nameA = short(regionA), nameB = short(regionB);
+  const cityA = citiesA.split(" / ")[0], cityB = citiesB.split(" / ")[0];
+  const diffNow = formatOffsetDescription(cityA, cityB, getOffsetDiff(ianaA, ianaB, trueNow()));
 
   const siblingCorridors = rotateBySeed(MEETING_CORRIDORS.filter(c => c.slug !== corridor), corridor).slice(0, 4);
 
@@ -113,6 +118,10 @@ export default function MeetingOverlapPage() {
   };
 
   const faqList = [
+    {
+      question: `What is the time difference between ${nameA} and ${nameB}?`,
+      answer: `${diffNow} The gap changes when either side moves its clocks for daylight saving time, so check the table on this page for the date of your meeting.`
+    },
     {
       question: `What are the best meeting hours between ${regionA} and ${regionB}?`,
       answer: `${recommendedWindow} Choose a date in the meeting planner before sending an invitation.`
@@ -144,8 +153,8 @@ export default function MeetingOverlapPage() {
   return (
     <div className="min-h-screen bg-paper text-ink relative">
       <SEOHead
-        title={`${h1} | Meeting Planner Guide`}
-        description={`Find optimal meeting times between ${regionA} and ${regionB}. Interactive 24-hour heat map, business hours overlap, and rotation fairness advice.`}
+        title={h1}
+        description={`The live time difference between ${nameA} and ${nameB}, the hours both sides are at work, and a 24-hour conversion table that follows daylight saving changes.`}
         canonical={`https://www.globalsync-ai.com/meeting-overlap/${corridor}`}
         schema={[breadcrumbSchema, faqSchema]}
       />
@@ -170,6 +179,9 @@ export default function MeetingOverlapPage() {
 
         {/* AEO Above-Fold Answer Box */}
         <div className="bg-gem-gold/10 border border-line rounded-2xl px-6 py-5 mb-8">
+          <p className="text-ink text-base mb-4" suppressHydrationWarning>
+            <strong>Time difference right now:</strong> {diffNow}
+          </p>
           <div className="flex items-center gap-2 text-pine font-semibold text-xs uppercase tracking-wider mb-2">
             <CheckCircle2 className="w-4 h-4" /> Recommended Meeting Window
           </div>

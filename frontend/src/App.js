@@ -72,7 +72,6 @@ const CityPairPage = React.lazy(() => import("@/pages/CityPairPage"));
 const CurrencyPairPage = React.lazy(() => import("@/pages/CurrencyPairPage"));
 const DataSourcesPage = React.lazy(() => import("@/pages/DataSourcesPage"));
 const FreelancerRateConverterPage = React.lazy(() => import("@/pages/FreelancerRateConverterPage"));
-const RemoteTeamsMeetingPlannerPage = React.lazy(() => import("@/pages/RemoteTeamsMeetingPlannerPage"));
 const TeamWorkspacePage = React.lazy(() => import("@/pages/TeamWorkspacePage"));
 const InvoicePage = React.lazy(() => import("@/pages/InvoicePage"));
 const StripeCheckoutSimulatorPage = React.lazy(() => import("@/pages/PlansPage"));
@@ -162,7 +161,7 @@ function App() {
               <Route path="/data-sources" element={<DataSourcesPage />} />
               <Route path="/freelancer-rate-converter" element={<FreelancerRateConverterPage />} />
               <Route path="/freelancer-rate-calculator" element={<Navigate to="/freelancer-rate-converter" replace />} />
-              <Route path="/global-meeting-planner-for-remote-teams" element={<RemoteTeamsMeetingPlannerPage />} />
+              <Route path="/global-meeting-planner-for-remote-teams" element={<Navigate to="/meeting-planner" replace />} />
               <Route path="/us-india-meeting-time" element={<Navigate to="/meeting-overlap/us-india" replace />} />
               <Route path="/team/:slug" element={<TeamWorkspacePage />} />
               <Route path="/invoice" element={<InvoicePage />} />

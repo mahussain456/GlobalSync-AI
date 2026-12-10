@@ -143,10 +143,31 @@
     }
   ],
   "redirects": [
-    { "source": "/us-india-meeting-time", "destination": "/meeting-overlap/us-india", "permanent": true },
-    { "source": "/compare/world-time-buddy-alternative", "destination": "/guides/worldtimebuddy-alternative-remote-teams", "permanent": true },
-    { "source": "/compare/timeanddate-alternative", "destination": "/guides/timeanddate-alternatives-2026", "permanent": true },
-    { "source": "/compare/best-time-zone-converter-remote-teams", "destination": "/guides/best-timezone-tools-remote-teams-2026", "permanent": true },
+    {
+      "source": "/compare/world-time-buddy-alternative",
+      "destination": "/guides/worldtimebuddy-alternative-remote-teams",
+      "permanent": true
+    },
+    {
+      "source": "/compare/timeanddate-alternative",
+      "destination": "/guides/timeanddate-alternatives-2026",
+      "permanent": true
+    },
+    {
+      "source": "/compare/best-time-zone-converter-remote-teams",
+      "destination": "/guides/best-timezone-tools-remote-teams-2026",
+      "permanent": true
+    },
+    {
+      "source": "/us-india-meeting-time",
+      "destination": "/meeting-overlap/us-india",
+      "permanent": true
+    },
+    {
+      "source": "/global-meeting-planner-for-remote-teams",
+      "destination": "/meeting-planner",
+      "permanent": true
+    },
     {
       "source": "/download",
       "destination": "/world-clock-widget",
