@@ -8,7 +8,7 @@ export const COMPARISONS = [
     slug: 'world-time-buddy-alternative',
     h1: 'GlobalSync AI vs World Time Buddy: 2026 Comparison for Remote Teams',
     competitorName: 'World Time Buddy',
-    metaTitle: 'World Time Buddy Alternative — GlobalSync AI vs World Time Buddy',
+    metaTitle: 'World Time Buddy Alternative: GlobalSync AI vs World Time Buddy',
     metaDescription: 'An honest comparison between World Time Buddy and GlobalSync AI. Compare multi-city time visualizers, AI natural language scheduling, currency conversion, and mobile UX.',
     competitorStrengths: [
       'Established 10+ year track record with a familiar grid/tile layout for legacy remote workers.',
@@ -37,7 +37,7 @@ export const COMPARISONS = [
     slug: 'timeanddate-alternative',
     h1: 'GlobalSync AI vs Timeanddate.com: Comparison for Remote Workers',
     competitorName: 'Timeanddate',
-    metaTitle: 'Timeanddate.com Alternative — GlobalSync AI vs Timeanddate',
+    metaTitle: 'Timeanddate.com Alternative: GlobalSync AI vs Timeanddate',
     metaDescription: 'Compare Timeanddate.com and GlobalSync AI. Discover how GlobalSync AI streamlines remote team scheduling with AI input and currency tools alongside world clock data.',
     competitorStrengths: [
       'Unmatched depth of historical astronomical, eclipse, weather, and municipal time zone data.',
@@ -62,7 +62,7 @@ export const COMPARISONS = [
     slug: 'every-time-zone-alternative',
     h1: 'GlobalSync AI vs Every Time Zone: Design & Utility Comparison',
     competitorName: 'Every Time Zone',
-    metaTitle: 'Every Time Zone Alternative — GlobalSync AI vs Every Time Zone',
+    metaTitle: 'Every Time Zone Alternative: GlobalSync AI vs Every Time Zone',
     metaDescription: 'Comparing Every Time Zone and GlobalSync AI for remote team scheduling. Compare visual timeline sliders, AI features, and currency integration.',
     competitorStrengths: [
       'Beautiful, slick visual slider UI for sweeping across 24-hour global day timelines.',
@@ -107,6 +107,13 @@ export const COMPARISONS = [
     ]
   }
 ];
+
+/** Comparison pages merged into the longer guide on the same topic. Mirrored as 301s in vercel.json. */
+export const MERGED_COMPARISONS = {
+  'world-time-buddy-alternative': { to: '/guides/worldtimebuddy-alternative-remote-teams', label: 'World Time Buddy alternatives for remote teams' },
+  'timeanddate-alternative': { to: '/guides/timeanddate-alternatives-2026', label: 'timeanddate.com alternatives for remote work' },
+  'best-time-zone-converter-remote-teams': { to: '/guides/best-timezone-tools-remote-teams-2026', label: 'The best time zone tools for remote teams' },
+};
 
 export function getComparison(slug) {
   return COMPARISONS.find(c => c.slug === slug) ?? null;

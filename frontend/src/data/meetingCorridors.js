@@ -6,7 +6,7 @@
 export const MEETING_CORRIDORS = [
   {
     slug: 'us-india',
-    h1: 'Best Meeting Times Between the US and India',
+    h1: 'US and India Time Difference and Working Hours Overlap',
     regionA: 'United States (EST/PST)',
     regionB: 'India (IST)',
     ianaA: 'America/New_York',
@@ -20,7 +20,7 @@ export const MEETING_CORRIDORS = [
   },
   {
     slug: 'us-philippines',
-    h1: 'Best Meeting Times Between the US and the Philippines',
+    h1: 'US and Philippines Time Difference and Working Hours Overlap',
     regionA: 'United States (EST/PST)',
     regionB: 'Philippines (PHT)',
     ianaA: 'America/New_York',
@@ -34,7 +34,7 @@ export const MEETING_CORRIDORS = [
   },
   {
     slug: 'us-europe',
-    h1: 'Best Meeting Times Between the US and Europe',
+    h1: 'US and Europe Time Difference and Working Hours Overlap',
     regionA: 'United States (EST/CST)',
     regionB: 'Europe (CET/BST)',
     ianaA: 'America/New_York',
@@ -48,7 +48,7 @@ export const MEETING_CORRIDORS = [
   },
   {
     slug: 'us-australia',
-    h1: 'Best Meeting Times Between the US and Australia',
+    h1: 'US and Australia Time Difference and Working Hours Overlap',
     regionA: 'United States (PST/EST)',
     regionB: 'Australia (AEST/AEDT)',
     ianaA: 'America/Los_Angeles',
@@ -62,7 +62,7 @@ export const MEETING_CORRIDORS = [
   },
   {
     slug: 'us-brazil',
-    h1: 'Best Meeting Times Between the US and Brazil',
+    h1: 'US and Brazil Time Difference and Working Hours Overlap',
     regionA: 'United States (EST)',
     regionB: 'Brazil (BRT)',
     ianaA: 'America/New_York',
@@ -76,7 +76,7 @@ export const MEETING_CORRIDORS = [
   },
   {
     slug: 'uk-india',
-    h1: 'Best Meeting Times Between the UK and India',
+    h1: 'UK and India Time Difference and Working Hours Overlap',
     regionA: 'United Kingdom (GMT/BST)',
     regionB: 'India (IST)',
     ianaA: 'Europe/London',
@@ -90,7 +90,7 @@ export const MEETING_CORRIDORS = [
   },
   {
     slug: 'europe-asia',
-    h1: 'Best Meeting Times Between Europe and Asia',
+    h1: 'Europe and Asia Time Difference and Working Hours Overlap',
     regionA: 'Europe (CET)',
     regionB: 'East Asia (SGT/JST)',
     ianaA: 'Europe/Berlin',
@@ -104,7 +104,7 @@ export const MEETING_CORRIDORS = [
   },
   {
     slug: 'us-pakistan',
-    h1: 'Best Meeting Times Between the US and Pakistan',
+    h1: 'US and Pakistan Time Difference and Working Hours Overlap',
     regionA: 'United States (EST/PST)',
     regionB: 'Pakistan (PKT)',
     ianaA: 'America/New_York',

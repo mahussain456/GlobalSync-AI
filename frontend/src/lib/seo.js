@@ -354,15 +354,43 @@ export const getCurrencyHubSEO = ({ faqs = [] } = {}) => {
 };
 
 /**
+ * Invoice Builder: /invoice
+ */
+export const getInvoiceSEO = ({ faqs = [] } = {}) => {
+  const description = "Make a clean PDF invoice in 11 currencies, with a reference line in a second currency at the live mid-market rate. Three free a month, no account.";
+  return {
+    rawTitle: `Free Invoice Generator for Freelancers, No Sign Up | ${BRAND}`,
+    description,
+    canonical: "/invoice",
+    keywords: "free invoice generator, invoice generator no sign up, freelance invoice, multi-currency invoice, invoice international clients, invoice in USD",
+    ogType: "website",
+    ogImage: `${BASE_URL}/globalsync-ai-logo-1600x400.png`,
+    structuredData: [
+      buildSoftwareApplicationSchema({
+        name: "Free Invoice Generator",
+        path: "/invoice",
+        description,
+        category: "BusinessApplication",
+      }),
+      buildBreadcrumbSchema([
+        { name: "Home", path: "/" },
+        { name: "Invoice Builder", path: "/invoice" },
+      ]),
+      ...(faqs.length ? [buildFAQSchema(faqs)] : []),
+    ],
+  };
+};
+
+/**
  * Meeting Planner hub — /meeting-planner
  */
 export const getMeetingPlannerSEO = ({ faqs = [] } = {}) => {
-  const title = `Meeting Time Planner for Remote Teams | ${BRAND}`;
+  const title = `Meeting Planner: Working Hours Overlap Calculator | ${BRAND}`;
   return {
     rawTitle: title,
-    description: `Compare working hours across cities, choose a meeting duration, and share or export a time that fits. Free, no signup.`,
+    description: `See where working hours overlap across up to 5 cities, choose a meeting length, and share or export a time that fits. Free, no signup.`,
     canonical: "/meeting-planner",
-    keywords: "global meeting times, distributed team scheduling, time zone overlap, remote work collaboration, international meeting planner",
+    keywords: "working hours overlap calculator, meeting planner, global meeting times, distributed team scheduling, time zone overlap, remote work collaboration, international meeting planner",
     ogType: "website",
     ogImage: `${BASE_URL}/globalsync-ai-logo-1600x400.png`,
     structuredData: [
@@ -612,23 +640,11 @@ const STATIC_META = {
     canonical: "/press",
     keywords: "GlobalSync AI press, media kit, brand assets, logo download",
   },
-  "global-meeting-planner-for-remote-teams": {
-    rawTitle: `Remote Team Meeting Planner | GlobalSync AI`,
-    description: `Plan and schedule meetings for international remote teams. Find optimal overlaps across EST, PST, GMT, IST, and multiple time zones.`,
-    canonical: "/global-meeting-planner-for-remote-teams",
-    keywords: "remote teams meeting planner, group meeting time finder, multi zone meeting scheduler",
-  },
   "world-clock-widget": {
     rawTitle: `Free World Clock Widget for Windows & Mac | GlobalSync AI`,
     description: `Free desktop world clock for Windows and Mac with four cities, local working hours and Pocket Bar, a stopwatch you can dock or move anywhere. No account.`,
     canonical: "/world-clock-widget",
     keywords: "world clock widget, desktop world clock, world clock for windows, world clock for mac, time zone widget, remote team clock",
-  },
-  "us-india-meeting-time": {
-    rawTitle: `US & India Meeting Times Guide | GlobalSync AI`,
-    description: `Find the best meeting times between the United States and India. Convert EST and PST to IST, and check business hour overlaps.`,
-    canonical: "/us-india-meeting-time",
-    keywords: "EST to IST meeting time, PST to IST, US India time converter, US India meeting planner",
   },
 };
 

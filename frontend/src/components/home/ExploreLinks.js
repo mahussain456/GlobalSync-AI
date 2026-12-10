@@ -22,8 +22,7 @@ const GROUPS = [
     title: "Meeting overlap",
     hub: { href: "/meeting-overlap", label: "All overlap guides" },
     links: [
-      { href: "/us-india-meeting-time", label: "US–India meeting time" },
-      ...MEETING_CORRIDORS.map((c) => ({ href: `/meeting-overlap/${c.slug}`, label: shortTitle(c.h1).replace(/^Best Meeting Times Between (the )?/, "") })),
+      ...MEETING_CORRIDORS.map((c) => ({ href: `/meeting-overlap/${c.slug}`, label: shortTitle(c.h1).replace(/ Time Difference and Working Hours Overlap$/, "") })),
     ],
   },
   {

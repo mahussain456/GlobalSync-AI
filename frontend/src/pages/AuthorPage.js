@@ -10,7 +10,7 @@ const AUTHORS = {
   "ahmed-hussain": {
     name: "Ahmed Hussain",
     role: "Founder",
-    bio: "Ahmed Hussain is the founder of GlobalSync AI. With over a decade of experience in software engineering and managing distributed international teams, he designs free, data-driven tools that resolve the daily friction of working across multiple time zones and currencies.",
+    bio: "Ahmed Hussain is the founder of GlobalSync AI. He builds the site's time zone, meeting, currency and invoice tools and publishes its guides for freelancers and remote teams who work across borders.",
     avatar: "AH"
   }
 };
@@ -74,21 +74,21 @@ export default function AuthorPage() {
         <div className="bg-surface  rounded-xl border border-line p-8 md:p-10 text-quiet text-sm leading-relaxed mb-12 space-y-6">
           <h2 className="font-heading text-2xl font-bold text-pine">Why I Built GlobalSync AI</h2>
           <p>
-            Leading software engineering teams split across North America, Europe, and South Asia taught me that time zone math is a persistent tax on remote productivity. Missed meetings, calendar invite confusion, and late-night syncs are common pain points. I built GlobalSync AI to eliminate these friction points by providing a calm, elegant workspace where distributed teams can coordinate in seconds.
+            Working with people in other countries means doing the same small sums all day: what time it is for them, whether you are both at work, and what a payment is worth after conversion. I built GlobalSync AI so those answers sit in one place and stay current.
           </p>
           <p>
-            As a remote contractor, I also recognized how complex it is for freelancers to model international retainers and project rates. Padded bank margins, hidden currency transaction fees, and self-employment overhead make pricing opaque. GlobalSync AI bridges this gap with mid-market currency indices and robust calculator tools.
+            Freelancers also have to price work across currencies, and bank margins and transfer fees make the real number hard to see. The rate calculators and the invoice builder show the mid-market rate and say clearly that fees come on top.
           </p>
 
-          <h2 className="font-heading text-2xl font-bold text-pine pt-4">My Background & Expertise</h2>
+          <h2 className="font-heading text-2xl font-bold text-pine pt-4">How I check the numbers</h2>
           <p>
-            My background combines hands-on systems architecture with agile remote management. I believe time zone awareness is the foundation of a healthy, asynchronous company culture. To ensure absolute data reliability, our timezone tools draw directly from the IANA Time Zone Database, and our exchange rate charts process institutional bank feeds daily.
+            Times come from the IANA time zone database built into your browser. Exchange rates come from a live mid-market feed that refreshes every minute and is checked against a daily reference rate. If the two disagree by more than 3%, the reference rate is shown instead. Guides use live values for every time and rate, so they never show a stale figure.
           </p>
           <p>
-            Additionally, I have designed our AI helper consoles using structured backend verification, preventing conversational hallucinations and ensuring that natural-language queries resolve to verified geographical and financial outputs.
+            The question box in the workspace uses AI only to work out what you are asking. The answer itself is calculated by the tools, not written by the AI.
           </p>
           <p>
-            We maintain strict quality, research, and review standards across all our published guides. You can learn more about our commitment to editorial independence on our <Link to="/editorial-policy" className="text-pine hover:underline">Editorial Policy</Link> page, discover our brand background on the <Link to="/about" className="text-pine hover:underline">About Us</Link> page, or submit feedback and bug reports directly via our <Link to="/contact" className="text-pine hover:underline">Contact Page</Link>.
+            Every guide follows the same rules for sources, live data and corrections. You can read them on the <Link to="/editorial-policy" className="text-pine hover:underline">Editorial Policy</Link> page, discover our brand background on the <Link to="/about" className="text-pine hover:underline">About Us</Link> page, or submit feedback and bug reports directly via our <Link to="/contact" className="text-pine hover:underline">Contact Page</Link>.
           </p>
         </div>
 

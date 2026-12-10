@@ -41,9 +41,9 @@ export default function ContactPage() {
 
       <article className="max-w-3xl mx-auto px-6 pt-16 pb-8">
         <header className="mb-10">
-          <h1 className="font-heading text-4xl font-bold text-ink mb-4">Contact Our Editorial & Technical Team</h1>
+          <h1 className="font-heading text-4xl font-bold text-ink mb-4">Contact GlobalSync AI</h1>
           <p className="text-lg text-quiet leading-relaxed mb-6">
-            Have a question, suggestion, or technical request? We read every query and typically respond within 48 hours.
+            Have a question, a correction or an idea? I read every message myself and usually reply within two business days.
           </p>
           <div className="bg-surface border border-line rounded-2xl p-5 text-sm text-quiet space-y-3">
             <h2 className="font-bold text-ink text-base">What You Can Contact Us About:</h2>
@@ -54,7 +54,7 @@ export default function ContactPage() {
               <li><strong className="text-pine">Partnerships & Press Inquiries:</strong> Pitch content syndication ideas, advertising sponsorships, media interviews, or developer integration tools.</li>
             </ul>
             <p className="text-xs text-quiet pt-3 border-t border-line leading-relaxed">
-              🚀 <strong>Response Commitment & SLA:</strong> Our technical team and editorial reviewers monitor incoming inquiries daily. We commit to acknowledging all bug reports and data corrections within <strong>2 business days (48 hours)</strong> and deploying hotfixes for verified calculation bugs within 24 hours.
+              <strong>Response time:</strong> bug reports and data corrections get a reply within <strong>2 business days</strong>. A confirmed calculation error is fixed before anything else.
             </p>
           </div>
         </header>

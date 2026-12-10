@@ -201,7 +201,7 @@ export default function CityPairPage() {
 
   if (!cityA || !cityB || !pairData) return <Navigate to="/time-zone-converter" replace />;
   const title = `${cityA.name} to ${cityB.name} Time`;
-  const h1 = `${cityA.name} to ${cityB.name} Time Converter — Live World Clock`;
+  const h1 = `${cityA.name} to ${cityB.name} Time Converter: Live World Clock`;
 
   const relatedPairs = getRelatedCityPairs(normalizedPair, 6)
     .map(slug => ({ slug, pair: getCityPair(slug) }))

@@ -366,7 +366,7 @@ export default function CurrencyPairPage() {
 
         {/* H1 */}
         <header className="mb-8"><h1 className="font-heading text-3xl md:text-4xl font-bold text-ink mb-3">
-            {fromMeta.code} to {toMeta.code} Live Exchange Rate — {fromMeta.name} to {toMeta.name}
+            {fromMeta.code} to {toMeta.code} Live Exchange Rate: {fromMeta.name} to {toMeta.name}
           </h1>
           <div className="inline-flex items-center gap-2 bg-gem-gold/10 text-pine rounded-full px-3 py-1 text-xs font-medium mb-4 border border-line">
             <TrendingUp className="w-3.5 h-3.5" /> Live Rate · 160+ Currencies · Free
