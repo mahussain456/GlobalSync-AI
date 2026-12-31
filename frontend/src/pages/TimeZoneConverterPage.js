@@ -8,6 +8,9 @@ import DesktopAppCTA from "@/components/DesktopAppCTA";
 import TimeConverter from "@/components/TimeConverter";
 import { ToolHero, ToolSection, BrowseAll, LinkList, ToolFaq, RelatedTools } from "@/components/tool/ToolPage";
 import { CITIES, CITY_PAIRS, ALL_CITY_PAIR_SLUGS } from "@/data/programmaticData";
+import { getZonePair } from "@/data/zonePairs";
+import { ABBREVIATION_OFFSETS } from "@/lib/timeCalculations";
+import { gapPhrase } from "@/lib/corridorTimes";
 import { getTimeZoneHubSEO } from "@/lib/seo";
 
 const QUICK = [
@@ -27,6 +30,16 @@ const POPULAR = [
   { to: "/meeting-overlap/us-india", label: "US and India time difference", desc: "Working hours overlap" },
   { to: "/guides/schedule-meetings-across-time-zones", label: "Scheduling across time zones", desc: "Guide" },
 ];
+
+// The most searched abbreviation pairs. The gap in each link is calculated.
+const ABBREVIATIONS = [
+  "cst-to-est", "pst-to-est", "est-to-cst", "pst-to-cst", "mst-to-est", "utc-to-est",
+  "mst-to-cst", "pst-to-mst", "mst-to-pst", "est-to-pst", "est-to-ist", "utc-to-pst",
+].map(getZonePair).map(({ slug, from, to }) => ({
+  to: `/convert/${slug}`,
+  label: `${from} to ${to}`,
+  desc: gapPhrase(from, to, ABBREVIATION_OFFSETS[to] - ABBREVIATION_OFFSETS[from]),
+}));
 
 const HOW = [
   ["Pick the cities, not the abbreviations", "Search for the actual cities. “EST” is only correct in winter; a city always follows its own daylight-saving rules."],
@@ -80,6 +93,10 @@ export default function TimeZoneConverterPage() {
           </div>
           <LinkList links={POPULAR} />
           <BrowseAll label="Find any city pair" placeholder="Type a city, e.g. Karachi" options={GUIDE_OPTIONS} testId="city-pair-search" />
+        </ToolSection>
+
+        <ToolSection id="tz-abbreviations" title="Convert by abbreviation: CST, EST, PST and more">
+          <LinkList links={ABBREVIATIONS} />
         </ToolSection>
 
         <ToolSection id="tz-how" title="How to convert time zones without mistakes">
