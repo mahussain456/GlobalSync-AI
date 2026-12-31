@@ -103,6 +103,8 @@
   .tool-steps{grid-template-columns:1fr}
   .tool-section h2{font-size:var(--t-xl)}
   .browse-all-row{flex-direction:column}
+  .browse-all-row>svg{top:24px}
+  .browse-all input{flex:none;width:100%}
 }
 @media (prefers-reduced-motion:reduce){.tool-hero-backdrop .orb{animation:none}}
 
