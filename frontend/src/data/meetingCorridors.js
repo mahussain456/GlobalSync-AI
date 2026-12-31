@@ -1,121 +1,108 @@
 /**
  * meetingCorridors.js
- * Data definitions for 8 meeting overlap corridors.
+ * Data for the /meeting-overlap country pair pages.
+ *
+ * placesA / placesB: [city, IANA zone]. The first of each is the anchor for the
+ * headline answer and the 24-hour table; every combination gets a row in the
+ * "best time to call" table. Never type a meeting time here: times are
+ * calculated in lib/corridorTimes.js so they follow daylight saving.
  */
+const NEW_YORK = ['New York', 'America/New_York'];
+const CHICAGO = ['Chicago', 'America/Chicago'];
+const DENVER = ['Denver', 'America/Denver'];
+const SAN_FRANCISCO = ['San Francisco', 'America/Los_Angeles'];
+const US = [NEW_YORK, CHICAGO, DENVER, SAN_FRANCISCO];
+const LONDON = ['London', 'Europe/London'];
+const BERLIN = ['Berlin', 'Europe/Berlin'];
+const MUMBAI = ['Mumbai', 'Asia/Kolkata'];
+const KARACHI = ['Karachi', 'Asia/Karachi'];
+
+const corridor = (slug, shortA, shortB, rest) => ({
+  slug,
+  shortA,
+  shortB,
+  h1: `${shortA} and ${shortB} Time Difference and Working Hours Overlap`,
+  ...rest,
+});
 
 export const MEETING_CORRIDORS = [
-  {
-    slug: 'us-india',
-    h1: 'US and India Time Difference and Working Hours Overlap',
+  corridor('us-india', 'US', 'India', {
     regionA: 'United States (EST/PST)',
     regionB: 'India (IST)',
-    ianaA: 'America/New_York',
-    ianaB: 'Asia/Kolkata',
-    citiesA: 'New York / San Francisco',
-    citiesB: 'Mumbai / Bangalore / Delhi',
-    recommendedWindow: '08:00–10:00 AM EST (06:30–08:30 PM IST) or 08:00–09:00 PM EST (06:30–07:30 AM IST next day).',
-    overlapType: 'No shared 09:00–17:00 hours for New York and India',
-    fairnessAdvice: 'Alternate early morning US calls with evening US calls so neither the Indian team nor the US team bears 100% of out-of-hours meetings.',
-    contextCopy: '',
-  },
-  {
-    slug: 'us-philippines',
-    h1: 'US and Philippines Time Difference and Working Hours Overlap',
+    placesA: US,
+    placesB: [MUMBAI],
+    fairnessAdvice: 'Alternate early morning US calls with evening US calls, so neither the Indian team nor the US team takes every out-of-hours meeting.',
+  }),
+  corridor('us-philippines', 'US', 'Philippines', {
     regionA: 'United States (EST/PST)',
     regionB: 'Philippines (PHT)',
-    ianaA: 'America/New_York',
-    ianaB: 'Asia/Manila',
-    citiesA: 'New York / Los Angeles',
-    citiesB: 'Manila / Cebu',
-    recommendedWindow: '08:00–10:00 PM EST (09:00–11:00 AM PHT next day).',
-    overlapType: 'Shift-Based / Night-Shift Overlap',
-    fairnessAdvice: 'Many Philippine BPO & tech teams work night shifts aligned with US business hours. For standard daytime teams, evening US calls catch Manila morning.',
-    contextCopy: '',
-  },
-  {
-    slug: 'us-europe',
-    h1: 'US and Europe Time Difference and Working Hours Overlap',
-    regionA: 'United States (EST/CST)',
-    regionB: 'Europe (CET/BST)',
-    ianaA: 'America/New_York',
-    ianaB: 'Europe/Berlin',
-    citiesA: 'New York / Chicago / Austin',
-    citiesB: 'London / Berlin / Paris / Amsterdam',
-    recommendedWindow: '09:00 AM – 01:00 PM EST (03:00 PM – 07:00 PM CET).',
-    overlapType: 'High Overlap (3 to 4 hours of shared business time)',
-    fairnessAdvice: 'This is one of the easiest transatlantic corridors. Keep core collaborative sessions between 10:00 AM and 12:00 PM EST.',
-    contextCopy: '',
-  },
-  {
-    slug: 'us-australia',
-    h1: 'US and Australia Time Difference and Working Hours Overlap',
+    placesA: US,
+    placesB: [['Manila', 'Asia/Manila']],
+    fairnessAdvice: 'Many Philippine support and outsourcing teams work night shifts that match US business hours. If your team works days, a US evening call reaches Manila in the morning.',
+  }),
+  corridor('us-europe', 'US', 'Europe', {
+    regionA: 'United States (EST/PST)',
+    regionB: 'Europe (GMT/CET)',
+    placesA: [NEW_YORK, CHICAGO, SAN_FRANCISCO],
+    placesB: [BERLIN, LONDON],
+    fairnessAdvice: 'Keep shared meetings in the US East Coast morning, which is the European afternoon. The US West Coast and Europe share no 9 to 5 hours, so rotate who takes the early or late call.',
+  }),
+  corridor('us-australia', 'US', 'Australia', {
     regionA: 'United States (PST/EST)',
     regionB: 'Australia (AEST/AEDT)',
-    ianaA: 'America/Los_Angeles',
-    ianaB: 'Australia/Sydney',
-    citiesA: 'San Francisco / New York',
-    citiesB: 'Sydney / Melbourne / Brisbane',
-    recommendedWindow: '04:00 PM – 07:00 PM PST (10:00 AM – 01:00 PM AEST next day).',
-    overlapType: 'Opposite Day / Cross-Date Overlap',
-    fairnessAdvice: 'Because Australia is 17-19 hours ahead of the US West Coast, US late afternoons land in Australia’s mid-morning of the following day.',
-    contextCopy: '',
-  },
-  {
-    slug: 'us-brazil',
-    h1: 'US and Brazil Time Difference and Working Hours Overlap',
-    regionA: 'United States (EST)',
+    placesA: [SAN_FRANCISCO, NEW_YORK],
+    placesB: [['Sydney', 'Australia/Sydney'], ['Perth', 'Australia/Perth']],
+    fairnessAdvice: 'A US afternoon is the next morning in Sydney, so a Friday afternoon call in the US lands on Saturday in Australia. Keep shared calls between Monday and Thursday US time.',
+  }),
+  corridor('us-brazil', 'US', 'Brazil', {
+    regionA: 'United States (EST/PST)',
     regionB: 'Brazil (BRT)',
-    ianaA: 'America/New_York',
-    ianaB: 'America/Sao_Paulo',
-    citiesA: 'New York / Miami / Atlanta',
-    citiesB: 'São Paulo / Rio de Janeiro / Brasília',
-    recommendedWindow: '09:00 AM – 05:00 PM EST (11:00 AM – 07:00 PM BRT).',
-    overlapType: 'Near-Full Overlap (1 to 2 hour difference)',
-    fairnessAdvice: 'With almost total business hours alignment, nearshore Brazilian contractors can participate in normal team syncs without schedule strain.',
-    contextCopy: '',
-  },
-  {
-    slug: 'uk-india',
-    h1: 'UK and India Time Difference and Working Hours Overlap',
+    placesA: US,
+    placesB: [['São Paulo', 'America/Sao_Paulo']],
+    fairnessAdvice: 'Most of the working day is shared with the US East Coast, so Brazilian teammates can join normal team meetings. Avoid US West Coast late afternoons, which run into the Brazilian evening.',
+  }),
+  corridor('uk-india', 'UK', 'India', {
     regionA: 'United Kingdom (GMT/BST)',
     regionB: 'India (IST)',
-    ianaA: 'Europe/London',
-    ianaB: 'Asia/Kolkata',
-    citiesA: 'London / Manchester',
-    citiesB: 'Mumbai / Bangalore / Hyderabad',
-    recommendedWindow: '08:30 AM – 11:30 AM GMT (02:00 PM – 05:00 PM IST).',
-    overlapType: 'High Overlap (3.5 hours of shared business time)',
-    fairnessAdvice: 'Schedule calls during the UK morning. This captures the Indian team in their mid-afternoon before their workday concludes.',
-    contextCopy: '',
-  },
-  {
-    slug: 'europe-asia',
-    h1: 'Europe and Asia Time Difference and Working Hours Overlap',
-    regionA: 'Europe (CET)',
+    placesA: [LONDON],
+    placesB: [MUMBAI],
+    fairnessAdvice: 'Schedule calls during the UK morning. This reaches the Indian team in the afternoon, before their workday ends.',
+  }),
+  corridor('europe-asia', 'Europe', 'Asia', {
+    regionA: 'Europe (GMT/CET)',
     regionB: 'East Asia (SGT/JST)',
-    ianaA: 'Europe/Berlin',
-    ianaB: 'Asia/Singapore',
-    citiesA: 'Berlin / Paris / Zurich',
-    citiesB: 'Singapore / Tokyo / Hong Kong',
-    recommendedWindow: '08:00 AM – 11:00 AM CET (03:00 PM – 06:00 PM SGT).',
-    overlapType: 'Moderate Morning Overlap (2 to 3 hours)',
-    fairnessAdvice: 'European teams should schedule calls first thing in the morning (08:00-09:00 CET) to catch Asian colleagues before their evening wrap-up.',
-    contextCopy: '',
-  },
-  {
-    slug: 'us-pakistan',
-    h1: 'US and Pakistan Time Difference and Working Hours Overlap',
+    placesA: [BERLIN, LONDON],
+    placesB: [['Singapore', 'Asia/Singapore'], ['Tokyo', 'Asia/Tokyo']],
+    fairnessAdvice: 'European teams should take calls first thing in the morning, to reach colleagues in Asia before their workday ends.',
+  }),
+  corridor('us-pakistan', 'US', 'Pakistan', {
     regionA: 'United States (EST/PST)',
     regionB: 'Pakistan (PKT)',
-    ianaA: 'America/New_York',
-    ianaB: 'Asia/Karachi',
-    citiesA: 'New York / San Francisco',
-    citiesB: 'Karachi / Lahore / Islamabad',
-    recommendedWindow: '08:00–10:00 AM EST (06:00–08:00 PM PKT) or 08:00 PM EST (06:00 AM PKT next day).',
-    overlapType: 'Partial Overlap (2 to 3 hours window)',
-    fairnessAdvice: 'For US East Coast teams, 8:00-10:00 AM EST aligns with evening in Pakistan (6:00-8:00 PM PKT). Use async updates for non-critical status items.',
-    contextCopy: '',
-  },
+    placesA: US,
+    placesB: [KARACHI],
+    fairnessAdvice: 'A US East Coast morning is the evening in Pakistan. Agree on fixed call days, and use written updates for everything that does not need a live talk.',
+  }),
+  corridor('uk-australia', 'UK', 'Australia', {
+    regionA: 'United Kingdom (GMT/BST)',
+    regionB: 'Australia (AEST/AEDT/AWST)',
+    placesA: [LONDON],
+    placesB: [['Sydney', 'Australia/Sydney'], ['Brisbane', 'Australia/Brisbane'], ['Perth', 'Australia/Perth']],
+    fairnessAdvice: 'Someone always works outside normal hours between the UK and Sydney. Alternate UK early mornings, which are the evening in Sydney, with UK evenings, which are the next morning there. Perth is easier, because its late afternoon is the UK morning.',
+  }),
+  corridor('us-nigeria', 'US', 'Nigeria', {
+    regionA: 'United States (EST/PST)',
+    regionB: 'Nigeria (WAT)',
+    placesA: US,
+    placesB: [['Lagos', 'Africa/Lagos']],
+    fairnessAdvice: 'Put shared calls in the US East Coast morning, which is the Nigerian afternoon. For US West Coast clients, agree on one or two fixed evenings a week in Nigeria instead of daily late calls.',
+  }),
+  corridor('uk-pakistan', 'UK', 'Pakistan', {
+    regionA: 'United Kingdom (GMT/BST)',
+    regionB: 'Pakistan (PKT)',
+    placesA: [LONDON],
+    placesB: [KARACHI],
+    fairnessAdvice: 'Schedule calls during the UK morning, which is the afternoon in Pakistan. UK afternoon calls run into the Pakistani evening.',
+  }),
 ];
 
 export function getMeetingCorridor(slug) {

@@ -1,6 +1,6 @@
 import { useState, useMemo } from "react";
 import { useParams, Navigate, Link } from "react-router-dom";
-import { Calendar, Clock, ArrowRight, CheckCircle2, AlertTriangle, Users, ChevronDown, ChevronUp } from "lucide-react";
+import { Calendar, ArrowRight, CheckCircle2, Users, ChevronDown, ChevronUp } from "lucide-react";
 import SEOHead from "@/components/SEOHead";
 import { rotateBySeed } from "@/lib/linkSpread";
 import SiteNav from "@/components/SiteNav";
@@ -49,6 +49,21 @@ const CORRIDOR_LINKS = {
     { to: "/currency/usd-to-brl", label: "USD to BRL exchange rate" },
     { to: "/guides/worldtimebuddy-alternative-remote-teams", label: "World Time Buddy alternatives" },
   ],
+  "uk-australia": [
+    { to: "/meeting-overlap/us-australia", label: "US and Australia time difference" },
+    { to: "/meeting-overlap/uk-india", label: "UK and India time difference" },
+    { to: "/guides/schedule-meetings-across-time-zones", label: "How to schedule across time zones" },
+  ],
+  "us-nigeria": [
+    { to: "/freelance-rate/usd-to-ngn", label: "USD to NGN freelance rate" },
+    { to: "/guides/invoicing-international-clients-currency-guide", label: "How to invoice international clients" },
+    { to: "/invoice", label: "Free invoice generator" },
+  ],
+  "uk-pakistan": [
+    { to: "/meeting-overlap/us-pakistan", label: "US and Pakistan time difference" },
+    { to: "/meeting-overlap/uk-india", label: "UK and India time difference" },
+    { to: "/invoice", label: "Free invoice generator" },
+  ],
   "europe-asia": [
     { to: "/time/london-to-tokyo", label: "London to Tokyo time" },
     { to: "/time/bali-to-london", label: "Bali to London time" },
@@ -56,7 +71,8 @@ const CORRIDOR_LINKS = {
     { to: "/time/dubai-to-mumbai", label: "Dubai to Mumbai time" },
   ],
 };
-import { generate24hTable, computeBusinessOverlap, getOffsetDiff, formatOffsetDescription } from "@/lib/timezoneUtils";
+import { generate24hTable, getOffsetDiff, formatOffsetDescription } from "@/lib/timezoneUtils";
+import { bestTimeAnswer, callWindows, clockChanges, duration, workWindows } from "@/lib/corridorTimes";
 import { trueNow } from "@/lib/trueTime";
 
 function FAQItem({ question, answer }) {
@@ -87,22 +103,28 @@ export default function MeetingOverlapPage() {
   const { corridor } = useParams();
   const corridorData = getMeetingCorridor(corridor);
 
-  const ianaA = corridorData?.ianaA ?? "America/New_York";
-  const ianaB = corridorData?.ianaB ?? "Asia/Kolkata";
+  const [cityA, ianaA] = corridorData?.placesA[0] ?? ["New York", "America/New_York"];
+  const [cityB, ianaB] = corridorData?.placesB[0] ?? ["Mumbai", "Asia/Kolkata"];
 
   const table24h = useMemo(() => generate24hTable(ianaA, ianaB, trueNow()), [ianaA, ianaB]);
 
   if (!corridorData) return <Navigate to="/meeting-overlap" replace />;
 
-  const { h1, regionA, regionB, citiesA, citiesB, fairnessAdvice, contextCopy } = corridorData;
-  const overlap = computeBusinessOverlap(ianaA, ianaB);
-  const recommendedWindow = overlap.recommendation;
-  const overlapType = overlap.hasOverlap ? overlap.durationStr + " of shared 09:00–17:00 hours" : "No shared 09:00–17:00 hours";
-  // Live time difference between the two anchor cities, recalculated on every render.
-  const short = (r) => r.replace(/\s*\(.*\)\s*$/, "");
-  const nameA = short(regionA), nameB = short(regionB);
-  const cityA = citiesA.split(" / ")[0], cityB = citiesB.split(" / ")[0];
-  const diffNow = formatOffsetDescription(cityA, cityB, getOffsetDiff(ianaA, ianaB, trueNow()));
+  const { h1, shortA, shortB, regionA, regionB, placesA, placesB, fairnessAdvice } = corridorData;
+  const now = trueNow();
+  const the = (name) => (/^(US|UK|Philippines)$/.test(name) ? `the ${name}` : name);
+  const nameA = the(shortA), nameB = the(shortB);
+  const work = workWindows(ianaA, ianaB, now)[0];
+  const overlapType = work ? `${duration(work.minutes)} of shared 9 to 5 hours` : "No shared 9 to 5 hours";
+  const bestTime = bestTimeAnswer(cityA, ianaA, cityB, ianaB, now);
+  const diffNow = formatOffsetDescription(cityA, cityB, getOffsetDiff(ianaA, ianaB, now));
+  const callRows = placesA.flatMap(([a, zoneA]) => placesB.map(([b, zoneB]) => ({
+    a, b, diff: getOffsetDiff(zoneA, zoneB, now), windows: callWindows(zoneA, zoneB, now),
+  })));
+  const changes = clockChanges(cityA, ianaA, cityB, ianaB, now);
+  const changesText = changes.length
+    ? changes.map(c => `On ${c.date}, clocks in ${c.city} go ${c.direction} and ${c.gap}.`).join(" ")
+    : `Neither ${cityA} nor ${cityB} changes its clocks, so the gap stays the same all year.`;
 
   const siblingCorridors = rotateBySeed(MEETING_CORRIDORS.filter(c => c.slug !== corridor), corridor).slice(0, 4);
 
@@ -120,23 +142,23 @@ export default function MeetingOverlapPage() {
   const faqList = [
     {
       question: `What is the time difference between ${nameA} and ${nameB}?`,
-      answer: `${diffNow} The gap changes when either side moves its clocks for daylight saving time, so check the table on this page for the date of your meeting.`
+      answer: `${diffNow}${changes.length ? ` The next change is on ${changes[0].date}. After that, ${changes[0].gap}.` : " The gap stays the same all year."}`
     },
     {
-      question: `What are the best meeting hours between ${regionA} and ${regionB}?`,
-      answer: `${recommendedWindow} Choose a date in the meeting planner before sending an invitation.`
+      question: `What is the best time to call ${nameB} from ${nameA}?`,
+      answer: bestTime
     },
     {
-      question: `How do we manage team meetings when there is little to no business hours overlap?`,
-      answer: `${fairnessAdvice} Short recorded videos and written end-of-day updates can replace most of the calls you would otherwise need.`
+      question: `When does the time difference between ${nameA} and ${nameB} change?`,
+      answer: changesText
     },
     {
-      question: `How do Daylight Saving Time transitions affect ${regionA} and ${regionB}?`,
-      answer: `Seasonal DST transitions in North America and Europe alter timezone offsets by 1 hour twice a year. Always verify meeting invites around late March and late October/early November when transition weekends mismatch.`
+      question: `How do we share out-of-hours meetings fairly?`,
+      answer: fairnessAdvice
     },
     {
-      question: `Can I visualize specific meeting times with multiple team members?`,
-      answer: `Yes! Use GlobalSync AI's free Meeting Planner tool to add multiple cities, drag time sliders, and export calendar-ready slots.`
+      question: `Can I check a different date or add more cities?`,
+      answer: `Yes. The free Meeting Planner compares up to five cities on any date and exports the time to your calendar.`
     }
   ];
 
@@ -153,8 +175,8 @@ export default function MeetingOverlapPage() {
   return (
     <div className="min-h-screen bg-paper text-ink relative">
       <SEOHead
-        title={h1}
-        description={`The live time difference between ${nameA} and ${nameB}, the hours both sides are at work, and a 24-hour conversion table that follows daylight saving changes.`}
+        title={`${shortA} and ${shortB} Time Difference, Best Time to Call`}
+        description={`The live time difference between ${nameA} and ${nameB}, the best time to call from each city, shared work hours and the next clock change dates.`}
         canonical={`https://www.globalsync-ai.com/meeting-overlap/${corridor}`}
         schema={[breadcrumbSchema, faqSchema]}
       />
@@ -183,19 +205,62 @@ export default function MeetingOverlapPage() {
             <strong>Time difference right now:</strong> {diffNow}
           </p>
           <div className="flex items-center gap-2 text-pine font-semibold text-xs uppercase tracking-wider mb-2">
-            <CheckCircle2 className="w-4 h-4" /> Recommended Meeting Window
+            <CheckCircle2 className="w-4 h-4" /> Best time to call or meet
           </div>
-          <p className="text-ink font-semibold text-lg leading-snug mb-3">
-            {recommendedWindow}
+          <p className="text-ink font-semibold text-lg leading-snug mb-3" suppressHydrationWarning>
+            {bestTime}
           </p>
-          <div className="flex flex-wrap gap-4 text-xs text-quiet">
-            <span><strong>Region A:</strong> {regionA} ({citiesA})</span>
-            <span>•</span>
-            <span><strong>Region B:</strong> {regionB} ({citiesB})</span>
-            <span>•</span>
-            <span className="text-pine">{overlapType}</span>
-          </div>
+          <p className="text-pine text-xs">{overlapType} between {cityA} and {cityB}</p>
         </div>
+
+        <section className="mb-10" aria-labelledby="best-call-heading">
+          <h2 id="best-call-heading" className="font-heading text-xl font-bold text-ink mb-3">
+            Best time to call {nameB} from {nameA}
+          </h2>
+          <p className="text-quiet text-sm mb-4">
+            These times keep the caller between 7 AM and 10 PM, and the person you call between 8 AM and 9 PM. They are correct for today and follow daylight saving time.
+          </p>
+          <div className="overflow-x-auto rounded-2xl border border-line">
+            <table className="w-full text-sm text-left">
+              <thead>
+                <tr className="bg-surface text-quiet">
+                  <th className="px-4 py-3 font-semibold">From and to</th>
+                  <th className="px-4 py-3 font-semibold">Call at (your time)</th>
+                  <th className="px-4 py-3 font-semibold">Their time</th>
+                </tr>
+              </thead>
+              <tbody>
+                {callRows.map(({ a, b, diff, windows }) => (
+                  <tr key={a + b} className="border-t border-line align-top">
+                    <td className="px-4 py-3 text-ink">
+                      <span className="font-semibold">{a} to {b}</span>
+                      <span className="block text-xs text-quiet">{diff === 0 ? "Same time" : `${b} is ${duration(diff)} ${diff > 0 ? "ahead" : "behind"}`}</span>
+                    </td>
+                    <td className="px-4 py-3 text-ink">{windows.map(w => <span key={w.a} className="block">{w.a}</span>)}</td>
+                    <td className="px-4 py-3 text-quiet">{windows.map(w => <span key={w.b} className="block">{w.b}</span>)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section className="mb-10" aria-labelledby="clock-change-heading">
+          <h2 id="clock-change-heading" className="font-heading text-xl font-bold text-ink mb-3">
+            When the time difference changes
+          </h2>
+          {changes.length ? (
+            <ul className="space-y-2 text-sm text-quiet leading-relaxed">
+              {changes.map(c => (
+                <li key={c.city + c.date}>
+                  <strong className="text-ink">{c.date}:</strong> clocks in {c.city} go {c.direction}. After that, {c.gap}.
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="text-sm text-quiet leading-relaxed">{changesText}</p>
+          )}
+        </section>
 
         <AdBanner slot="top" className="mb-8" />
 
@@ -220,19 +285,19 @@ export default function MeetingOverlapPage() {
         {/* 24-Hour Overlap Heat Table */}
         <section className="mb-10">
           <h2 className="font-heading text-xl font-bold text-ink mb-3">
-            24-Hour Schedule Alignment & Overlap Heat Table
+            {cityA} to {cityB}: 24-hour time table
           </h2>
           <p className="text-quiet text-sm mb-4">
-            The table below aligns hourly slots for today. Use the meeting planner to select another date. It compares between {regionA} and {regionB}. Highlighted green rows indicate hours where both regions fall within 09:00–17:00 business hours.
+            Every hour of today in {cityA}, with the time in {cityB}. Green rows are hours when both cities are between 9 AM and 5 PM. Use the meeting planner for another date.
           </p>
 
           <div className="overflow-x-auto rounded-2xl border border-line mb-2">
             <table className="w-full text-sm text-left">
               <thead>
                 <tr className="bg-surface text-quiet">
-                  <th className="px-4 py-3 font-semibold">{regionA} Time</th>
-                  <th className="px-4 py-3 font-semibold">{regionB} Time</th>
-                  <th className="px-4 py-3 font-semibold hidden sm:table-cell">Overlap Alignment</th>
+                  <th className="px-4 py-3 font-semibold">{cityA}</th>
+                  <th className="px-4 py-3 font-semibold">{cityB}</th>
+                  <th className="px-4 py-3 font-semibold hidden sm:table-cell">Working hours</th>
                 </tr>
               </thead>
               <tbody>
@@ -247,16 +312,16 @@ export default function MeetingOverlapPage() {
                       <td className="px-4 py-2.5 font-mono text-ink">{fromTime}</td>
                       <td className={`px-4 py-2.5 font-mono font-semibold ${isOverlap ? "text-emerald-800" : "text-ink"}`}>
                         {toTime}
-                        {isOverlap && <span className="ml-2 text-xs text-emerald-500 font-sans font-normal">Optimal Overlap</span>}
+                        {isOverlap && <span className="ml-2 text-xs text-emerald-500 font-sans font-normal">Both at work</span>}
                       </td>
                       <td className="px-4 py-2.5 text-xs text-quiet hidden sm:table-cell">
                         {isOverlap
-                          ? "✅ Shared Business Hours"
+                          ? "Both at work"
                           : isBizA
-                          ? `Workday in ${regionA} (${hourB < 9 ? "Off-hours / Sleep in " + regionB : "Evening in " + regionB})`
+                          ? `Work hours in ${cityA} only`
                           : isBizB
-                          ? `Workday in ${regionB} (${hourA < 9 ? "Early morning in " + regionA : "Evening in " + regionA})`
-                          : `Outside working hours in both`}
+                          ? `Work hours in ${cityB} only`
+                          : "Outside work hours in both"}
                       </td>
                     </tr>
                   );
@@ -270,7 +335,7 @@ export default function MeetingOverlapPage() {
         <section className="mb-10 bg-surface border border-line rounded-2xl p-6">
           <h2 className="font-heading text-xl font-bold text-ink mb-3 flex items-center gap-2">
             <Users className="w-5 h-5 text-pine" />
-            Schedule Rotation & Team Fairness Guidelines
+            How to share the awkward hours
           </h2>
           <p className="text-quiet text-sm leading-relaxed mb-4">
             {fairnessAdvice}
@@ -280,16 +345,6 @@ export default function MeetingOverlapPage() {
             When live overlap is shorter than 2 hours, end each day with a short written handoff (decisions made, what is blocked, what is next) so the other team can pick up the work without waiting for a reply.
           </div>
         </section>
-
-        {/* Context Copy Stub */}
-        {contextCopy && (
-          <section className="mb-10 bg-surface border border-line rounded-2xl p-6">
-            <h2 className="font-heading text-xl font-bold text-ink mb-3">
-              Corridor Collaboration Context
-            </h2>
-            <p className="text-quiet text-sm leading-relaxed">{contextCopy}</p>
-          </section>
-        )}
 
         <AdBanner slot="mid" className="mb-8" />
 
@@ -346,7 +401,7 @@ export default function MeetingOverlapPage() {
 
         {/* Footer Navigation Hub Links */}
         <div className="flex flex-wrap gap-3 text-sm">
-          <Link to="/meeting-overlap" className="text-pine hover:underline">← All meeting overlap guides</Link>
+          <Link to="/meeting-overlap" className="text-pine hover:underline">All meeting overlap guides</Link>
           <span className="text-quiet">·</span>
           <Link to="/meeting-planner" className="text-pine hover:underline">Global Meeting Planner</Link>
           <span className="text-quiet">·</span>

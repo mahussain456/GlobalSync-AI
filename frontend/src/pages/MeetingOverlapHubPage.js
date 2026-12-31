@@ -5,6 +5,8 @@ import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
 import DesktopAppCTA from "@/components/DesktopAppCTA";
 import { MEETING_CORRIDORS } from "@/data/meetingCorridors";
+import { bestTimeAnswer } from "@/lib/corridorTimes";
+import { trueNow } from "@/lib/trueTime";
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",
@@ -16,11 +18,12 @@ const breadcrumbSchema = {
 };
 
 export default function MeetingOverlapHubPage() {
+  const now = trueNow();
   return (
     <div className="min-h-screen bg-paper text-ink relative">
       <SEOHead
-        rawTitle="Best Meeting Times & Timezone Overlap Guides | GlobalSync AI"
-        description="Find the best meeting times between global regions (US, India, UK, Europe, Philippines, Australia). 24-hour overlap heatmaps & team fairness guides."
+        rawTitle="Time Difference and Best Meeting Times by Country | GlobalSync AI"
+        description="Live time differences and the best time to call between the US, UK, Europe, India, Pakistan, the Philippines, Nigeria, Australia, Brazil and East Asia."
         canonical="/meeting-overlap"
         keywords="global meeting times, distributed team scheduling, time zone overlap, remote work collaboration, international meeting planner"
         schema={[breadcrumbSchema]}
@@ -38,14 +41,14 @@ export default function MeetingOverlapHubPage() {
 
         {/* H1 + Intro */}
         <header className="mb-10"><h1 className="font-heading text-3xl md:text-4xl font-bold text-ink mb-4">
-            Best Meeting Times & Overlap Guides
+            Time Difference and Best Meeting Times by Country
           </h1>
           <div className="inline-flex items-center gap-2 bg-gem-gold/10 text-pine rounded-full px-3 py-1 text-xs font-medium mb-4 border border-line">
-            <Users className="w-3.5 h-3.5" /> 8 Global Region Corridors · Rotation Fairness
+            <Users className="w-3.5 h-3.5" /> {MEETING_CORRIDORS.length} country and region pairs
           </div>
 
           <p className="text-quiet text-lg max-w-3xl leading-relaxed">
-            Stop guessing cross-border meeting slots. Explore recommended meeting windows, 24-hour schedule heat maps, and rotation-fairness strategies for distributed teams.
+            Pick a pair to see the time difference right now, the best time to call from each city, and the dates when the gap changes.
           </p>
           <div className="flex flex-wrap gap-3 mt-6">
             <Link
@@ -67,7 +70,7 @@ export default function MeetingOverlapHubPage() {
         <section className="mb-12">
           <h2 className="font-heading text-xl font-bold text-ink mb-6 flex items-center gap-2">
             <Globe className="w-5 h-5 text-pine" />
-            Popular Meeting Corridors
+            Choose a pair
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -85,11 +88,11 @@ export default function MeetingOverlapHubPage() {
                     <ArrowRight className="w-4 h-4 text-quiet group-hover:text-pine transition-colors flex-shrink-0" />
                   </div>
                   <p className="text-xs text-quiet mb-3 leading-relaxed">
-                    Recommended Window: <strong className="text-ink font-semibold">{c.recommendedWindow}</strong>
+                    {bestTimeAnswer(...c.placesA[0], ...c.placesB[0], now)}
                   </p>
                 </div>
                 <div className="flex items-center gap-2 text-[11px] text-pine font-medium bg-gem-gold/10 rounded-lg px-3 py-1.5 border border-line w-fit">
-                  <Clock className="w-3 h-3" /> View 24-Hour Overlap Heat Map
+                  <Clock className="w-3 h-3" /> See call times and clock changes
                 </div>
               </Link>
             ))}
@@ -98,13 +101,13 @@ export default function MeetingOverlapHubPage() {
 
         {/* Informational Guidance */}
         <section className="bg-surface border border-line rounded-2xl p-6 text-sm text-quiet leading-relaxed space-y-4">
-          <h2 className="font-heading text-base font-semibold text-ink">Fairness & Sustainability in Remote Scheduling</h2>
+          <h2 className="font-heading text-base font-semibold text-ink">Keep it fair</h2>
           <p>
-            When teams span more than 6 time zones, finding overlapping business hours becomes challenging.
-            If the same team members are consistently required to join calls early in the morning or late at night, meeting fatigue and turnover increase.
+            When teams span more than 6 time zones, they share few or no working hours.
+            If the same team members are consistently required to join calls early in the morning or late at night, they carry the whole cost.
           </p>
           <p>
-            Our guides offer data-backed scheduling windows and rotation recommendations so distributed remote teams can collaborate without sacrificing well-being.
+            Each page shows which side is outside normal hours, so you can take turns.
           </p>
         </section>
       </div>
