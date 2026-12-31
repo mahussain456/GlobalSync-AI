@@ -628,6 +628,12 @@ const STATIC_META = {
     canonical: "/freelancer-rate-converter",
     keywords: "freelancer rate converter, hourly rate converter, project fee converter, international freelancer pricing",
   },
+  "day-rate-calculator": {
+    rawTitle: `Day Rate Calculator: Salary to Day Rate and Back | GlobalSync AI`,
+    description: `Free day rate calculator for freelancers and contractors. Turn a salary into a day rate, or a day rate into a yearly salary, with holidays and gaps counted.`,
+    canonical: "/day-rate-calculator",
+    keywords: "day rate calculator, daily rate calculator, day rate to salary calculator, contractor day rate calculator, salary to day rate",
+  },
   "author-ahmed-hussain": {
     rawTitle: "About Ahmed Hussain: Founder of GlobalSync AI",
     description: "Ahmed Hussain, founder of GlobalSync AI, built free AI tools for remote teams. Discover his work on time zone, currency, and productivity tools.",

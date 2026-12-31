@@ -784,6 +784,7 @@ export default function InvoicePage() {
         <RelatedTools links={[
           { to: "/currency-converter", label: "Currency converter" },
           { to: "/freelancer-rate-converter", label: "Freelance rate calculator" },
+          { to: "/day-rate-calculator", label: "Day rate calculator" },
           { to: "/meeting-planner", label: "Meeting planner" },
           { to: "/guides", label: "Guides" },
         ]} />

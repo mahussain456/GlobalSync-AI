@@ -15,6 +15,7 @@ rates, not the final transfer rate your payment provider will give you.
 - [Desktop World Clock Widget](https://www.globalsync-ai.com/world-clock-widget): Free world clock app for Windows (1.5 MB) and Mac (4.2 MB) with four live city clocks, call-time status and meeting-time preview.
 - [Currency Converter](https://www.globalsync-ai.com/currency-converter): Convert 160+ currencies at live mid-market rates, refreshed every minute, with the source and time shown on every result.
 - [Freelance Rate Converter](https://www.globalsync-ai.com/freelancer-rate-converter): Convert hourly, retainer and project rates across currencies and estimate gross annual revenue.
+- [Day Rate Calculator](https://www.globalsync-ai.com/day-rate-calculator): Convert a salary to a day rate, or a day rate to a yearly salary, before tax, with holidays, sick days and unpaid gaps counted.
 - [Invoice Builder](https://www.globalsync-ai.com/invoice): Turn rates and client details into an invoice.
 - [World Clock Widget for Websites](https://www.globalsync-ai.com/embed): Free embeddable world clock for any site (iframe, up to 4 cities, no cookies).
 

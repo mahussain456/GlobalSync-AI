@@ -71,6 +71,7 @@ const LegacyBlogRedirect = React.lazy(() => import("@/pages/LegacyBlogRedirect")
 const CityPairPage = React.lazy(() => import("@/pages/CityPairPage"));
 const CurrencyPairPage = React.lazy(() => import("@/pages/CurrencyPairPage"));
 const DataSourcesPage = React.lazy(() => import("@/pages/DataSourcesPage"));
+const DayRateCalculatorPage = React.lazy(() => import("@/pages/DayRateCalculatorPage"));
 const FreelancerRateConverterPage = React.lazy(() => import("@/pages/FreelancerRateConverterPage"));
 const TeamWorkspacePage = React.lazy(() => import("@/pages/TeamWorkspacePage"));
 const InvoicePage = React.lazy(() => import("@/pages/InvoicePage"));
@@ -159,6 +160,7 @@ function App() {
               <Route path="/editorial-policy" element={<EditorialPolicyPage />} />
               <Route path="/methodology" element={<MethodologyPage />} />
               <Route path="/data-sources" element={<DataSourcesPage />} />
+              <Route path="/day-rate-calculator" element={<DayRateCalculatorPage />} />
               <Route path="/freelancer-rate-converter" element={<FreelancerRateConverterPage />} />
               <Route path="/freelancer-rate-calculator" element={<Navigate to="/freelancer-rate-converter" replace />} />
               <Route path="/global-meeting-planner-for-remote-teams" element={<Navigate to="/meeting-planner" replace />} />

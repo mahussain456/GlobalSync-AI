@@ -86,7 +86,7 @@ export default function FreelancerRateConverterPage() {
         <Link to="/methodology" className="underline">Read our calculation methodology</Link>
       </section>
       <section className="space-y-5 mb-10"><h2 className="font-heading text-2xl">Common questions</h2>{faqs.map(faq => <div key={faq.q}><h3 className="font-semibold mb-2">{faq.q}</h3><p className="text-quiet">{faq.a}</p></div>)}</section>
-      <nav aria-label="Related tools" className="flex flex-wrap gap-5"><Link to="/freelance-rate/usd-to-inr" className="underline">USD to INR freelance rates</Link><Link to="/currency-converter" className="underline">Currency converter</Link><Link to="/meeting-planner" className="underline">Plan a client meeting</Link></nav>
+      <nav aria-label="Related tools" className="flex flex-wrap gap-5"><Link to="/day-rate-calculator" className="underline">Day rate calculator</Link><Link to="/freelance-rate/usd-to-inr" className="underline">USD to INR freelance rates</Link><Link to="/currency-converter" className="underline">Currency converter</Link><Link to="/meeting-planner" className="underline">Plan a client meeting</Link></nav>
       </div>
     </main><SiteFooter />
   </div>;
