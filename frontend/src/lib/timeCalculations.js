@@ -1,6 +1,6 @@
 import { getUTCOffsetMinutes } from "./timezoneUtils";
 
-export const ABBREVIATION_OFFSETS = { UTC: 0, GMT: 0, EST: -300, EDT: -240, CST: -360, CDT: -300, MST: -420, MDT: -360, PST: -480, PDT: -420, IST: 330, CET: 60, CEST: 120, BST: 60, AEST: 600, JST: 540, SGT: 480, PHT: 480, PKT: 300, GST: 240, BRT: -180, NZST: 720 };
+export const ABBREVIATION_OFFSETS = { UTC: 0, GMT: 0, EST: -300, EDT: -240, CST: -360, CDT: -300, MST: -420, MDT: -360, PST: -480, PDT: -420, IST: 330, CET: 60, CEST: 120, BST: 60, AEST: 600, JST: 540, KST: 540, SGT: 480, PHT: 480, PKT: 300, GST: 240, BRT: -180, NZST: 720 };
 
 export function convertFixedTime(date, time, from, to) {
   if (!(from in ABBREVIATION_OFFSETS) || !(to in ABBREVIATION_OFFSETS)) throw new Error("Unknown time abbreviation");

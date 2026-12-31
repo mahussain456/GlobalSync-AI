@@ -292,6 +292,68 @@ const PAIR_CONTEXT = {
     context: "Indian developers, DevOps teams and traders convert UTC to IST constantly for cloud logs, API timestamps, deployment windows and global market data. IST is UTC plus 5 hours 30 minutes all year, with no daylight saving, so the conversion never shifts. The half-hour offset is the part that catches people out: a job scheduled for 18:00 UTC runs at 11:30 PM IST, not 11 PM.",
   },
 
+  // ─── Added Dec 2026 ─────────────────────────────────────────────────────────
+
+  'pst-to-cst': {
+    corridor: 'US West Coast ↔ US Central',
+    context: "Los Angeles, Seattle and Las Vegas run 2 hours behind Chicago, Dallas and Houston. The slip usually happens in the afternoon: a 3 PM call set in California lands at 5 PM in Texas, right as people log off. If you are on Pacific time, book Central clients before 2 PM your time. It also helps with live sport and TV, since a 7 PM Pacific start is 9 PM Central.",
+  },
+
+  'mst-to-cst': {
+    corridor: 'US Mountain ↔ US Central',
+    context: "Denver and Salt Lake City are 1 hour behind Chicago and Dallas. Texas sits in both zones: El Paso keeps Mountain Time while the rest of the state is almost all Central, so a meeting inside one state can still need converting. Arizona is the other trap. Phoenix stays on MST all summer, so it falls 2 hours behind Central from March to November.",
+  },
+
+  'mst-to-pst': {
+    corridor: 'US Mountain ↔ US West Coast',
+    context: "Pacific Time is 1 hour behind Mountain Time, so a 9 AM start in Denver is 8 AM in Los Angeles. Phoenix breaks the pattern. Arizona does not change its clocks, so from March to November it shows the same time as California, and the 1 hour gap only comes back in winter. Idaho is split as well, with the north on Pacific and Boise on Mountain.",
+  },
+
+  'pst-to-mst': {
+    corridor: 'US West Coast ↔ US Mountain',
+    context: "Going from Pacific to Mountain you lose an hour. Drive from Las Vegas into Utah at noon and the clocks there already say 1 PM, which matters for hotel check-ins, park entry slots and flights out of Salt Lake City. For calls, a 4 PM slot in San Francisco is 5 PM in Denver. Check the city if it is in Arizona, because Phoenix matches California in summer.",
+  },
+
+  'utc-to-cst': {
+    corridor: 'UTC reference ↔ US Central',
+    context: "Weather data, server logs and flight plans use UTC, and Central Time readers have to take off 6 hours in winter or 5 in summer. The date is the part people miss: 03:00 UTC on Tuesday is still 9 PM on Monday in Chicago. CST can also mean China Standard Time, which is UTC+8. This page is about US Central Time.",
+  },
+
+  'est-to-mst': {
+    corridor: 'US East Coast ↔ US Mountain',
+    context: "Denver is 2 hours behind New York, so an East Coast team that starts at 9 AM has two quiet hours before Mountain colleagues arrive. The end of the day runs the other way, with Denver still working at 5 PM when it is 7 PM in New York. Phoenix is 2 hours behind in winter and 3 in summer, because Arizona keeps the same time all year.",
+  },
+
+  'cst-to-mst': {
+    corridor: 'US Central ↔ US Mountain',
+    context: "Mountain Time is 1 hour behind Central. The line between them cuts through Nebraska, Kansas and both Dakotas, so people near it can cross zones on a normal commute. A 10 AM delivery slot in Omaha is 9 AM in Denver. When you share a time near the border, write the zone next to it, because the state name alone does not settle it.",
+  },
+
+  'est-to-utc': {
+    corridor: 'US East Coast ↔ UTC reference',
+    context: "If you schedule jobs on a server, you are probably turning an Eastern time into UTC. Add 5 hours in winter and 4 in summer. A report set for 8 PM in New York runs at 1 AM UTC the next day in winter, and at midnight UTC once clocks go forward. Fixed UTC schedules therefore drift by an hour for East Coast readers twice a year.",
+  },
+
+  'gmt-to-cst': {
+    corridor: 'UK ↔ US Central',
+    context: "Chicago is 6 hours behind London for most of the year, so the Central workday starts at 3 PM in the UK. That leaves 2 shared hours before London finishes at 5 PM. The gap drops to 5 hours for a few weeks in March and for about a week around the end of October, because the US and the UK move their clocks on different Sundays.",
+  },
+
+  'cst-to-ist': {
+    corridor: 'US Central ↔ India',
+    context: "This is the conversion for a Dallas, Houston or Chicago office working with an IT or support team in India. India is 11 and a half hours ahead of CST, and 10 and a half ahead once Texas moves to daylight time. The two office days never meet. An 8 AM call in Dallas is 7:30 PM in Hyderabad in winter, which is the slot most people can live with.",
+  },
+
+  'ist-to-cst': {
+    corridor: 'India ↔ US Central',
+    context: "From India, US Central clients are easiest to reach in your evening. 7:30 PM in Pune is 8 AM in Chicago in winter, and 6:30 PM is enough in summer. Your morning belongs to their previous night: 9 AM on Tuesday in Bengaluru is 9:30 PM on Monday in Dallas. Put both dates in the invite so nobody turns up a day out.",
+  },
+
+  'kst-to-est': {
+    corridor: 'South Korea ↔ US East Coast',
+    context: "Seoul is 14 hours ahead of New York in winter and 13 in summer, so the day of the week often changes when you convert. A concert, game launch or ticket sale at 8 PM in Seoul starts at 6 AM the same day on the US East Coast. One listed for 9 AM Korean time actually falls on the evening before, at 7 PM EST.",
+  },
+
 };
 
 export function getPairContext(slug) {

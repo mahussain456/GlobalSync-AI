@@ -66,7 +66,7 @@ export default function ConvertHubPage() {
     <div className="min-h-screen bg-paper text-ink relative">
       <SEOHead
         title="Time Zone Converters: EST, IST, PST, GMT, CET and More"
-        description="Free instant converters for 40 timezone abbreviation pairs (EST to IST, PST to GMT, CET to EST). Compare 24-hour tables, DST shifts & meeting windows."
+        description="Free instant converters for time zone abbreviations: CST to EST, PST to CST, EST to IST and more. See every hour in AM and PM, clock change dates and meeting times."
         canonical="https://www.globalsync-ai.com/convert"
         schema={[breadcrumbSchema]}
       />
@@ -87,7 +87,7 @@ export default function ConvertHubPage() {
             Time Zone Converters
           </h1>
           <div className="inline-flex items-center gap-2 bg-gem-gold/10 text-pine rounded-full px-3 py-1 text-xs font-medium mb-4 border border-line">
-            <Globe className="w-3.5 h-3.5" /> 40 timezone pairs · Live offsets · DST-aware
+            <Globe className="w-3.5 h-3.5" /> {ZONE_PAIRS.length} time zone pairs · Every hour in AM and PM
           </div>
 
           <p className="text-quiet text-lg max-w-2xl leading-relaxed">

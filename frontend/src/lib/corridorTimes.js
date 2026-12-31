@@ -30,7 +30,7 @@ export function gapPhrase(nameA, nameB, diff) {
 }
 
 // Stretches of A's day when A is inside [aFrom, aTo) and B is inside [bFrom, bTo).
-function sharedWindows(diff, [aFrom, aTo], [bFrom, bTo]) {
+export function sharedWindows(diff, [aFrom, aTo], [bFrom, bTo]) {
   const windows = [];
   for (let a = aFrom; a < aTo; a += 15) {
     const b = wrap(a + diff);

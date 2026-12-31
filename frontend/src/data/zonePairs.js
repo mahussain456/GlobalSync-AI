@@ -1,7 +1,7 @@
-import { rotateBySeed } from "@/lib/linkSpread";
+import { rotateBySeed } from "../lib/linkSpread";
 /**
  * zonePairs.js
- * All 40 timezone abbreviation pairs from the SEO spec.
+ * The timezone abbreviation pairs that have a /convert page.
  * Each entry includes DST rules for the current year so ZonePairPage can
  * render the DST section without any additional data fetching.
  *
@@ -115,6 +115,15 @@ export const ZONE_META = {
     dstOffsetHours: 9,
     dstNote: 'Japan abolished DST in 1951. JST (UTC+9) has been fixed for over 70 years, making it one of the most stable time zones in the world.',
   },
+  'Asia/Seoul': {
+    fullName: 'Korea Standard Time',
+    stdAbbr: 'KST',
+    dstAbbr: 'KST',
+    observesDST: false,
+    stdOffsetHours: 9,
+    dstOffsetHours: 9,
+    dstNote: 'South Korea has not used daylight saving time since 1988. KST (UTC+9) is fixed year-round and matches Japan.',
+  },
   'Asia/Singapore': {
     fullName: 'Singapore Standard Time',
     stdAbbr: 'SGT',
@@ -188,7 +197,7 @@ export const ZONE_META = {
   },
 };
 
-// ─── The 40 pairs ────────────────────────────────────────────────────────────
+// ─── The pairs ────────────────────────────────────────────────────────────
 export const ZONE_PAIRS = [
   // Priority 1 — highest search volume
   { slug: 'est-to-ist',  from: 'EST',  to: 'IST',  fromIANA: 'America/New_York',   toIANA: 'Asia/Kolkata',          priority: 1 },
@@ -237,6 +246,20 @@ export const ZONE_PAIRS = [
     fromAbbrNote: 'BST (British Summer Time) is GMT+1 (UTC+1), observed during UK DST (late March to late October).' },
   { slug: 'nzst-to-pst', from: 'NZST', to: 'PST',  fromIANA: 'Pacific/Auckland',    toIANA: 'America/Los_Angeles',   priority: 3 },
   { slug: 'utc-to-ist',  from: 'UTC',  to: 'IST',  fromIANA: 'UTC',                 toIANA: 'Asia/Kolkata',          priority: 3 },
+
+  // Added Dec 2026: pairs competitors rank for that had no page (OpenSEO volumes)
+  { slug: 'pst-to-cst', from: 'PST', to: 'CST', fromIANA: 'America/Los_Angeles', toIANA: 'America/Chicago', priority: 1 },
+  { slug: 'mst-to-cst', from: 'MST', to: 'CST', fromIANA: 'America/Denver', toIANA: 'America/Chicago', priority: 2 },
+  { slug: 'mst-to-pst', from: 'MST', to: 'PST', fromIANA: 'America/Denver', toIANA: 'America/Los_Angeles', priority: 2 },
+  { slug: 'pst-to-mst', from: 'PST', to: 'MST', fromIANA: 'America/Los_Angeles', toIANA: 'America/Denver', priority: 2 },
+  { slug: 'utc-to-cst', from: 'UTC', to: 'CST', fromIANA: 'UTC', toIANA: 'America/Chicago', priority: 2 },
+  { slug: 'est-to-mst', from: 'EST', to: 'MST', fromIANA: 'America/New_York', toIANA: 'America/Denver', priority: 2 },
+  { slug: 'cst-to-mst', from: 'CST', to: 'MST', fromIANA: 'America/Chicago', toIANA: 'America/Denver', priority: 2 },
+  { slug: 'est-to-utc', from: 'EST', to: 'UTC', fromIANA: 'America/New_York', toIANA: 'UTC', priority: 2 },
+  { slug: 'gmt-to-cst', from: 'GMT', to: 'CST', fromIANA: 'Europe/London', toIANA: 'America/Chicago', priority: 2 },
+  { slug: 'cst-to-ist', from: 'CST', to: 'IST', fromIANA: 'America/Chicago', toIANA: 'Asia/Kolkata', priority: 2 },
+  { slug: 'ist-to-cst', from: 'IST', to: 'CST', fromIANA: 'Asia/Kolkata', toIANA: 'America/Chicago', priority: 2 },
+  { slug: 'kst-to-est', from: 'KST', to: 'EST', fromIANA: 'Asia/Seoul', toIANA: 'America/New_York', priority: 3 },
 ];
 
 // ─── Lookup helpers ───────────────────────────────────────────────────────────

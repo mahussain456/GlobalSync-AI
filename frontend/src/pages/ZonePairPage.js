@@ -9,13 +9,15 @@ import DesktopAppCTA from "@/components/DesktopAppCTA";
 import AdBanner from "@/components/AdBanner";
 import { getZonePair, getRelatedPairs, ZONE_META } from "@/data/zonePairs";
 import { getPairContext } from "@/data/pairContext";
-import {
-  getOffsetDiff,
-  formatOffsetDescription,
-  generate24hTable,
-  computeBusinessOverlap,
-  formatUTCOffset,
-} from "@/lib/timezoneUtils";
+import { formatUTCOffset } from "@/lib/timezoneUtils";
+import { duration } from "@/lib/corridorTimes";
+import { gapThroughYear, hourRows, liveNote, meetingWindow, placeName, shortClock, zoneChanges } from "@/lib/zonePairFacts";
+import { trueNow } from "@/lib/trueTime";
+
+const clockFromInput = (value) => {
+  const [h, m] = value.split(":").map(Number);
+  return shortClock(h * 60 + m);
+};
 
 // ─── Inline time converter widget ────────────────────────────────────────────
 function ZoneWidget({ zonePair }) {
@@ -60,10 +62,10 @@ function ZoneWidget({ zonePair }) {
       </div>
       {converted && (
         <div className="flex items-center gap-3 p-4 bg-gem-gold/10 border border-line rounded-xl">
-          <div className="text-quiet text-sm">{inputTime} {zonePair.from}</div>
+          <div className="text-quiet text-sm">{clockFromInput(inputTime)} {zonePair.from}</div>
           <ArrowRight className="w-4 h-4 text-pine" />
           <div>
-            <div className="text-ink font-semibold">{converted.toTime} {zonePair.to}</div>
+            <div className="text-ink font-semibold">{converted.toTime.replace(/^0/, "").replace(":00", "")} {zonePair.to}</div>
             <div className="text-quiet text-xs">{converted.toDateStr}
               {converted.dayDiff !== 0 && (
                 <span className="ml-1 text-pine">
@@ -117,23 +119,22 @@ export default function ZonePairPage() {
 
   // Core computations (static — react-snap captures these as HTML)
   const diffMinutes   = ABBREVIATION_OFFSETS[to] - ABBREVIATION_OFFSETS[from];
-  const offsetSentence = formatOffsetDescription(from, to, diffMinutes);
-  const table24h       = Array.from({length: 24}, (_, hour) => { const minutes = ((hour * 60 + diffMinutes) % 1440 + 1440) % 1440; return {fromTime: `${String(hour).padStart(2,"0")}:00`, toTime: `${String(Math.floor(minutes/60)).padStart(2,"0")}:${String(minutes%60).padStart(2,"0")}`}; });
-  const overlap        = computeBusinessOverlap(fromIANA, toIANA, new Date("2026-01-12T12:00:00Z"), ABBREVIATION_OFFSETS[from], ABBREVIATION_OFFSETS[to]);
+  const now            = trueNow();
+  const gap            = diffMinutes === 0
+    ? `${to} and ${from} show the same time`
+    : `${to} is ${duration(diffMinutes)} ${diffMinutes > 0 ? "ahead of" : "behind"} ${from}`;
+  const example        = `9 AM ${from} is ${shortClock(540 + diffMinutes)} ${to}`;
+  const rows           = hourRows(diffMinutes);
+  const best           = meetingWindow(diffMinutes);
+  const note           = liveNote(zonePair, fromMeta, toMeta, now);
+  const year           = gapThroughYear(fromIANA, toIANA, now);
   const relatedPairs   = getRelatedPairs(pair, 6);
 
   const fromOffsetStr = formatUTCOffset(ABBREVIATION_OFFSETS[from]);
   const toOffsetStr   = formatUTCOffset(ABBREVIATION_OFFSETS[to]);
 
-  // SEO copy
-  const absDiffHours = Math.floor(Math.abs(diffMinutes) / 60);
-  const absDiffMins  = Math.abs(diffMinutes) % 60;
-  const diffDisplay  = absDiffMins > 0
-    ? `${absDiffHours}h ${absDiffMins}m`
-    : `${absDiffHours} hour${absDiffHours !== 1 ? "s" : ""}`;
-
-  const seoTitle = `${from} to ${to} Converter: Current Time Difference`;
-  const seoDesc  = `Convert ${from} to ${to} instantly. ${offsetSentence} View 24-hour schedule alignment, business hour overlap, and seasonal DST transition rules.`;
+  const seoTitle = `${from} to ${to}: Time Converter and Hourly Chart`;
+  const seoDesc  = `${gap}, so ${example}. Convert any time from ${from} to ${to}, see all 24 hours in AM and PM, and check when the clocks change.`;
 
   // JSON-LD schemas
   const breadcrumbSchema = {
@@ -146,7 +147,7 @@ export default function ZonePairPage() {
     ],
   };
 
-  const faqItems = buildFAQ({ from, to, fromMeta, toMeta, diffMinutes, overlap, fromAbbrNote });
+  const faqItems = buildFAQ({ from, to, fromIANA, toIANA, gap, diffMinutes, best, year });
 
   const faqSchema = {
     "@context": "https://schema.org",
@@ -203,22 +204,23 @@ export default function ZonePairPage() {
           data-schema-type="answer"
         >
           <p className="text-ink font-semibold text-lg leading-snug mb-2">
-            {offsetSentence}
+            {gap}. {example}, and 9 PM {from} is {shortClock(1260 + diffMinutes)} {to}.
           </p>
           <div className="flex flex-wrap gap-4 text-sm text-quiet mt-3">
             <span>
               <span className="text-pine font-medium">{from}</span>{" "}
-              ({fromMeta.fullName ?? from}, {fromOffsetStr} standard)
+              ({fromOffsetStr})
             </span>
             <span className="text-pine">→</span>
             <span>
               <span className="text-pine font-medium">{to}</span>{" "}
-              ({toMeta.fullName ?? to}, {toOffsetStr} standard)
+              ({toOffsetStr})
             </span>
           </div>
           {fromAbbrNote && (
             <p className="text-xs text-quiet mt-2 italic">{fromAbbrNote}</p>
           )}
+          {note && <p className="text-sm text-ink mt-3">{note}</p>}
         </div>
 
         <AdBanner slot="top" className="mb-8" />
@@ -229,11 +231,10 @@ export default function ZonePairPage() {
         {/* 24-hour conversion table */}
         <section className="mb-10" aria-labelledby="table-heading">
           <h2 id="table-heading" className="font-heading text-xl font-bold text-ink mb-4">
-            {from} to {to}: Full 24-Hour Conversion Table
+            {from} to {to} chart: every hour of the day
           </h2>
           <p className="text-quiet text-sm mb-4">
-            The table below shows what time it is in {toMeta.fullName ?? to} for every hour of the day in {fromMeta.fullName ?? from},
-            using the fixed UTC offsets named by these abbreviations. A city may use a different abbreviation during daylight saving time.
+            Find your {from} time on the left and read the {to} time next to it.
           </p>
           <div className="overflow-x-auto rounded-2xl border border-line">
             <table className="w-full text-sm">
@@ -246,38 +247,28 @@ export default function ZonePairPage() {
                     Time in {to} ({toOffsetStr})
                   </th>
                   <th className="text-left px-4 py-3 font-medium hidden sm:table-cell">
-                    Context
+                    Work hours
                   </th>
                 </tr>
               </thead>
               <tbody>
-                {table24h.map(({ fromTime, toTime }, i) => {
-                  const hour = i;
-                  const isBizFrom = hour >= 9 && hour < 17;
-                  const toHour    = parseInt(toTime.split(":")[0], 10);
-                  const isBizTo   = toHour >= 9 && toHour < 17;
-                  const isOverlap = isBizFrom && isBizTo;
-                  return (
-                    <tr
-                      key={fromTime}
-                      className={`border-t border-line ${isOverlap ? "bg-emerald-900/10" : ""}`}
-                    >
-                      <td className="px-4 py-2.5 font-mono text-ink">{fromTime}</td>
-                      <td className={`px-4 py-2.5 font-mono font-semibold ${isOverlap ? "text-emerald-800" : "text-ink"}`}>
-                        {toTime}
-                        {isOverlap && <span className="ml-2 text-xs text-emerald-500 font-sans">overlap</span>}
-                      </td>
-                      <td className="px-4 py-2.5 text-quiet text-xs hidden sm:table-cell">
-                        {hour < 6 ? "🌙 Night" : hour < 9 ? "🌅 Early morning" : hour < 12 ? "🌤 Morning" : hour < 14 ? "☀️ Midday" : hour < 17 ? "🌤 Afternoon" : hour < 20 ? "🌆 Evening" : "🌙 Night"}
-                      </td>
-                    </tr>
-                  );
-                })}
+                {rows.map(({ hour, from: fromTime, to: toTime, day, shared }) => (
+                  <tr key={hour} className={`border-t border-line ${shared ? "bg-emerald-900/10" : ""}`}>
+                    <td className="px-4 py-2.5 text-ink">{fromTime} {from}</td>
+                    <td className={`px-4 py-2.5 font-semibold ${shared ? "text-emerald-800" : "text-ink"}`}>
+                      {toTime} {to}
+                      {day && <span className="ml-2 text-xs text-quiet font-normal">{day}</span>}
+                    </td>
+                    <td className="px-4 py-2.5 text-quiet text-xs hidden sm:table-cell">
+                      {shared ? "Both at work (9 to 5)" : ""}
+                    </td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
           <p className="text-xs text-quiet mt-2 italic">
-            Green rows indicate hours where both zones fall within 09:00–17:00 business hours. Abbreviations use their fixed UTC offsets. For a city that observes daylight saving, use the date-aware meeting planner.
+            Green rows are 9 AM to 5 PM on both sides. {from} and {to} are fixed offsets from UTC, so this chart is the same all year.
           </p>
         </section>
 
@@ -286,57 +277,16 @@ export default function ZonePairPage() {
           <h2 id="overlap-heading" className="font-heading text-xl font-bold text-ink mb-3">
             Best Meeting Times: {from} and {to}
           </h2>
-          {overlap.hasOverlap ? (
-            <>
-              <div className="flex items-start gap-3 mb-4">
-                <CheckCircle2 className="w-5 h-5 text-emerald-800 flex-shrink-0 mt-0.5" />
-                <p className="text-ink text-sm leading-relaxed">
-                  {overlap.recommendation}
-                </p>
-              </div>
-              <div className="grid grid-cols-2 gap-4">
-                <div className="bg-surface rounded-xl p-4 text-center">
-                  <div className="text-xs text-quiet mb-1">{from} window</div>
-                  <div className="font-mono text-ink font-semibold">
-                    {overlap.fromWindowStart} – {overlap.fromWindowEnd}
-                  </div>
-                </div>
-                <div className="bg-surface rounded-xl p-4 text-center">
-                  <div className="text-xs text-quiet mb-1">{to} window</div>
-                  <div className="font-mono text-ink font-semibold">
-                    {overlap.toWindowStart} – {overlap.toWindowEnd}
-                  </div>
-                </div>
-              </div>
-              <p className="text-xs text-quiet mt-4">
-                Shared business-hours overlap: <strong className="text-pine">{overlap.durationStr}</strong>.
-                Use our{" "}
-                <Link to="/meeting-planner" className="text-pine hover:underline">
-                  Meeting Planner
-                </Link>{" "}
-                to find specific slots and share with your team.
-              </p>
-            </>
-          ) : (
-            <>
-              <div className="flex items-start gap-3 mb-4">
-                <AlertCircle className="w-5 h-5 text-amber-800 flex-shrink-0 mt-0.5" />
-                <p className="text-ink text-sm leading-relaxed">
-                  Standard 09:00–17:00 business hours do not overlap between {fromMeta.fullName ?? from} and {toMeta.fullName ?? to}.
-                </p>
-              </div>
-              <p className="text-quiet text-sm leading-relaxed">
-                {overlap.recommendation}
-              </p>
-              <p className="text-xs text-quiet mt-4">
-                For zero-overlap corridors, we recommend the{" "}
-                <Link to="/meeting-planner" className="text-pine hover:underline">
-                  Meeting Planner's
-                </Link>{" "}
-                rotation-fairness feature to distribute meeting burden equitably.
-              </p>
-            </>
-          )}
+          <div className="flex items-start gap-3">
+            {best?.work
+              ? <CheckCircle2 className="w-5 h-5 text-emerald-800 flex-shrink-0 mt-0.5" />
+              : <AlertCircle className="w-5 h-5 text-amber-800 flex-shrink-0 mt-0.5" />}
+            <p className="text-ink text-sm leading-relaxed">{meetingAnswer(from, to, best)}</p>
+          </div>
+          <p className="text-xs text-quiet mt-4">
+            For a set date or more than two cities, use the{" "}
+            <Link to="/meeting-planner" className="text-pine hover:underline">Meeting Planner</Link>.
+          </p>
         </section>
 
         {/* Hand-written corridor context (stub until human writes it) */}
@@ -360,7 +310,7 @@ export default function ZonePairPage() {
             Daylight Saving Time: {from} and {to}
           </h2>
           <div className="grid md:grid-cols-2 gap-4">
-            {[{ abbr: from, meta: fromMeta }, { abbr: to, meta: toMeta }].map(({ abbr, meta }) => (
+            {[{ abbr: from, meta: fromMeta, iana: fromIANA }, { abbr: to, meta: toMeta, iana: toIANA }].map(({ abbr, meta, iana }) => (
               <div key={abbr} className="bg-surface border border-line rounded-2xl p-5">
                 <div className="flex items-center gap-2 mb-3">
                   {meta.observesDST
@@ -376,11 +326,11 @@ export default function ZonePairPage() {
                     <div className="text-quiet text-sm space-y-1 mt-2">
                       <div>Standard: <span className="text-ink font-mono">{formatUTCOffset((meta.stdOffsetHours ?? 0) * 60)}</span></div>
                       <div>DST ({meta.dstAbbr}): <span className="text-ink font-mono">{formatUTCOffset((meta.dstOffsetHours ?? 0) * 60)}</span></div>
-                      {meta.dstStartDate && (
-                        <div className="text-xs mt-2 text-quiet">
-                          2026: clocks forward <strong className="text-ink">{meta.dstStartDate}</strong> · back <strong className="text-ink">{meta.dstEndDate}</strong>
+                      {zoneChanges(iana, now).map((c) => (
+                        <div key={c.date} className="text-xs text-quiet">
+                          Clocks go {c.direction} on <strong className="text-ink">{c.date}</strong>
                         </div>
-                      )}
+                      ))}
                     </div>
                     <p className="text-xs text-quiet mt-3 leading-relaxed">{meta.dstNote}</p>
                   </>
@@ -398,16 +348,14 @@ export default function ZonePairPage() {
               </div>
             ))}
           </div>
-          {(fromMeta.observesDST || toMeta.observesDST) && (
-            <div className="mt-4 bg-amber-900/10 border border-amber-700/20 rounded-xl p-4 text-xs text-quiet">
-              <strong className="text-amber-800">DST effect on this pair:</strong>{" "}
-              {fromMeta.observesDST && toMeta.observesDST
-                ? `Both zones observe DST, but their transition dates may not align. Between ${fromMeta.dstStartDate ?? "the US spring transition"} and ${toMeta.dstStartDate ?? "the EU spring transition"} (or vice versa in autumn), the gap between ${from} and ${to} will be 1 hour different from the standard offset shown above.`
-                : fromMeta.observesDST
-                  ? `${from} observes DST; ${to} does not. During ${from}'s DST period (${fromMeta.dstStartDate} – ${fromMeta.dstEndDate}), the gap between the two zones ${fromMeta.stdOffsetHours < toMeta.stdOffsetHours ? "narrows" : "widens"} by 1 hour.`
-                  : `${to} observes DST; ${from} does not. During ${to}'s DST period (${toMeta.dstStartDate} – ${toMeta.dstEndDate}), the gap between the two zones ${toMeta.stdOffsetHours < fromMeta.stdOffsetHours ? "narrows" : "widens"} by 1 hour.`}
-            </div>
-          )}
+          <div className="mt-4 bg-surface border border-line rounded-xl p-4 text-sm text-quiet">
+            <p>{yearAnswer(fromIANA, toIANA, year)}</p>
+            {year.steps.length > 0 && (
+              <ul className="list-disc pl-5 mt-2 space-y-1">
+                {year.steps.map((step) => <li key={step.date}>From {step.date}: {step.gap}.</li>)}
+              </ul>
+            )}
+          </div>
         </section>
 
         <AdBanner slot="mid" className="mb-8" />
@@ -462,41 +410,30 @@ export default function ZonePairPage() {
   );
 }
 
-// ─── FAQ builder — pair-specific questions from real data ─────────────────────
-function buildFAQ({ from, to, fromMeta, toMeta, diffMinutes, overlap, fromAbbrNote }) {
-  const abs = Math.abs(diffMinutes);
-  const h   = Math.floor(abs / 60);
-  const m   = abs % 60;
-  const diffStr = m > 0 ? `${h} hours and ${m} minutes` : `${h} hour${h !== 1 ? "s" : ""}`;
-  const dir = diffMinutes > 0 ? "ahead of" : "behind";
-
-  const items = [
-    {
-      question: `What is the current time difference between ${from} and ${to}?`,
-      answer: diffMinutes === 0
-        ? `${from} and ${to} are currently in the same time zone.`
-        : `${to} is ${diffStr} ${dir} ${from}. This means when it is noon in ${from}, it is ${formatReadableTime(12 * 60 + diffMinutes)} in ${to}.`,
-    },
-    {
-      question: overlap.hasOverlap
-        ? `What is the best time for a meeting between ${from} and ${to}?`
-        : `Is there any business-hours overlap between ${from} and ${to}?`,
-      answer: overlap.hasOverlap
-        ? `The best time window for a meeting is ${overlap.fromWindowStart}–${overlap.fromWindowEnd} in ${from} (${overlap.toWindowStart}–${overlap.toWindowEnd} in ${to}), giving ${overlap.durationStr} of shared business hours.`
-        : `Standard 09:00–17:00 business hours do not overlap between ${from} and ${to}. ${overlap.recommendation ?? "Consider rotating early and late slots to share the scheduling burden."}`,
-    },
-  ];
-
-  items.push({question: `Do ${from} and ${to} change with daylight saving?`, answer: `These abbreviations name fixed UTC offsets, so this conversion does not change with the date. A city may switch to a different abbreviation in summer. Use the city-based meeting planner for a dated appointment.`});
-
-  return items;
+// ─── Shared wording for the page and its FAQ schema ───────────────────────────
+function meetingAnswer(from, to, best) {
+  if (!best) return `${from} and ${to} share no reasonable calling hours, so one side has to start early or stay late.`;
+  return best.work
+    ? `The best time is ${best.a} ${from}, which is ${best.b} ${to}. That is ${best.length} when both sides are inside 9 to 5.`
+    : `${from} and ${to} share no 9 to 5 hours. The easiest time to call is ${best.a} ${from}, which is ${best.b} ${to}.`;
 }
 
-function formatReadableTime(totalMinutes) {
-  const wrapped = ((totalMinutes % (24 * 60)) + 24 * 60) % (24 * 60);
-  const h = Math.floor(wrapped / 60);
-  const m = wrapped % 60;
-  const period = h < 12 ? "AM" : "PM";
-  const h12 = h === 0 ? 12 : h > 12 ? h - 12 : h;
-  return `${h12}:${String(m).padStart(2, "0")} ${period}`;
+function yearAnswer(fromIANA, toIANA, year) {
+  const a = placeName(fromIANA);
+  const b = placeName(toIANA);
+  if (year.steps.length) return `The gap between ${a} and ${b} moves during the year, because they do not change their clocks together. Today, ${year.today}.`;
+  return year.changesClocks
+    ? `The gap between ${a} and ${b} stays the same all year, because both change their clocks on the same dates. ${year.today}.`
+    : `The gap between ${a} and ${b} stays the same all year, because neither changes its clocks. ${year.today}.`;
+}
+
+function buildFAQ({ from, to, fromIANA, toIANA, gap, diffMinutes, best, year }) {
+  const at = (hour) => `${shortClock(hour * 60)} ${from} is ${shortClock(hour * 60 + diffMinutes)} ${to}`;
+  const steps = year.steps.map((step) => `From ${step.date}, ${step.gap}.`).join(" ");
+  return [
+    { question: `What is the time difference between ${from} and ${to}?`, answer: `${gap}. For example, ${at(12)}.` },
+    { question: `How do I convert ${from} to ${to}?`, answer: `${diffMinutes === 0 ? "You do not need to change anything" : `${diffMinutes > 0 ? "Add" : "Take away"} ${duration(diffMinutes)}`}. So ${at(9)}, ${at(13)} and ${at(21)}.` },
+    { question: `What is the best time for a meeting between ${from} and ${to}?`, answer: meetingAnswer(from, to, best) },
+    { question: `Does the gap change with daylight saving time?`, answer: `${from} and ${to} are fixed, so the conversion is the same all year. ${yearAnswer(fromIANA, toIANA, year)}${steps ? ` ${steps}` : ""}` },
+  ];
 }
